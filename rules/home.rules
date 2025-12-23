@@ -2,7 +2,7 @@ var Number Light_FF_Family_Sconces_Value = 0
 
 rule "Sunset Outdoor Events"
 when
-	Channel 'astro:sun:local:civilDusk#event' triggered START  //nauticDusk or set
+	Channel 'astro:sun:local:nauticDusk#event' triggered START  //nauticDusk or set
 then
 	/*Turn on Christmas Lights*/
 	if (Christmas.state == ON)
@@ -100,7 +100,7 @@ then
 	sendCommand(Light_SF_Landing_Lamp, OFF)	
 	logInfo("Lights", "Indoor Night Lights turned off at Astro Rise")
 	Light_FF_Family_Lamp.sendCommand(ON)
-	Light_FF_Family_Lamp.sendCommand(new HSBType(353,28,100))
+	Light_FF_Family_Lamp.sendCommand(new HSBType(30,28,100))
 end
 
 rule "Midnight Functions"

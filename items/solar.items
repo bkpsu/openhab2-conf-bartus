@@ -32,8 +32,8 @@ String                  SE7600_Status_Load        "Load Status %s"              
 String                  SE7600_Status_Grid    "Grid Status %s"                         (gSolar) {channel="solaredge:generic:se7600:live#grid_status"}
 
 Number:Power Shed_DSB09EM_Power "Shed Panel Power [%d W]" (gSolar,PowerMeters) {unit="W", channel="zwave:device:99f97889:node12:sensor_power" }
-Number:Energy Shed_DSB09EM_kWh "Shed Panel Meter [%d kWh]" (gSolar,PowerMeters) ["Measurement", "Energy"]  {unit="kWh", channel="zwave:device:99f97889:node12:meter_kwh" }
-Number:Power Shed_DSB09EM_W "Shed Panel Meter [%d W]" (gSolar,PowerMeters)  ["Measurement", "Power"]  {unit="W", channel="zwave:device:99f97889:node12:meter_watts" }
+Number:Energy Shed_DSB09EM_kWh "Shed Panel Meter [%d kWh]" (gSolar) ["Measurement", "Energy"]  {unit="kWh", channel="zwave:device:99f97889:node12:meter_kwh" }
+Number:Power Shed_DSB09EM_W "Shed Panel Meter [%d W]" (gSolar)  ["Measurement", "Power"]  {unit="W", channel="zwave:device:99f97889:node12:meter_watts" }
 Switch Shed_DSB09EM_Reset "Shed Panel Meter Reset"  { channel="zwave:device:99f97889:node12:meter_reset"}
 Number:Power Shed_DSB09EM_Power_1 "Shed Panel Power [%d W]" (gSolar,PowerMeters) {unit="W", channel="zwave:device:99f97889:node12:sensor_power1" }
 Number:Energy Shed_DSB09EM_kWh_1 "Shed Panel Meter 1 [%d kWh]" (gSolar,PowerMeters) {unit="kWh", channel="zwave:device:99f97889:node12:meter_kwh1" }

@@ -157,3 +157,33 @@ Thing mqtt:topic:SonoffS31_OutdoorDeckLights "Outdoor Deck Lights" (mqtt:broker:
         Type number : voltage "Voltage"                 [ stateTopic="tele/Outdoor_Deck_Lights/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Voltage"]
         Type number : energyTotal "Energy Total (kWh)"  [ stateTopic="tele/Outdoor_Deck_Lights/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Total"]
 }    
+
+Thing mqtt:topic:SonoffS31_ChristmasTreeDiningLights "Christmas Tree - Dining" (mqtt:broker:MQTTBroker) @ "Sonoff S31"  {
+        Channels:
+            Type string : reachable "Reachable"             [ stateTopic="tele/ChristmasTree_Dining/LWT" ]
+            Type switch : switch "Power" [    
+                stateTopic="stat/ChristmasTree_Dining/POWER", 
+                commandTopic="cmnd/ChristmasTree_Dining/power",
+                ON="ON",
+                OFF="OFF"          
+            ]
+            Type number : rssi "WiFi Signal Strength"       [ stateTopic="tele/ChristmasTree_Dining/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+            Type number : powerLoad "Instantaneous Power"   [ stateTopic="tele/ChristmasTree_Dining/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+            Type number : voltage "Voltage"                 [ stateTopic="tele/ChristmasTree_Dining/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Voltage"]
+            Type number : energyTotal "Energy Total (kWh)"  [ stateTopic="tele/ChristmasTree_Dining/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Total"]
+    }    
+
+Thing mqtt:topic:SonoffS31_ChristmasTreeGarageLights "Christmas Tree - Garage" (mqtt:broker:MQTTBroker) @ "Sonoff S31"  {
+        Channels:
+            Type string : reachable "Reachable"             [ stateTopic="tele/ChristmasTree_Garage/LWT" ]
+            Type switch : switch "Power" [    
+                stateTopic="stat/ChristmasTree_Garage/POWER", 
+                commandTopic="cmnd/ChristmasTree_Garage/power",
+                ON="ON",
+                OFF="OFF"          
+            ]
+            Type number : rssi "WiFi Signal Strength"       [ stateTopic="tele/ChristmasTree_Garage/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+            Type number : powerLoad "Instantaneous Power"   [ stateTopic="tele/ChristmasTree_Garage/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+            Type number : voltage "Voltage"                 [ stateTopic="tele/ChristmasTree_Garage/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Voltage"]
+            Type number : energyTotal "Energy Total (kWh)"  [ stateTopic="tele/ChristmasTree_Garage/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Total"]
+    }    
