@@ -4,6 +4,8 @@ Switch Light_Outdoor_Garage 		"Garage" 			<lightbulb>     (OutdoorLights)    [ "
 Switch Light_Outdoor_RearYard 		"Rear Yard" 		<lightbulb>     (OutdoorLights)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node20:switch_binary"}
 Dimmer Light_Outdoor_Shed		    "Shed Light"		<lightbulb>     (OutdoorLights)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node13:switch_dimmer"}
 Switch Light_Outdoor_Deck_Lights    "Deck Lights"		<lightbulb>     (OutdoorLights)	   [ "Switch", "Light" ]		{ ga="Light" , channel="mqtt:topic:SonoffS31_OutdoorDeckLights:switch"}
+Switch Light_Outdoor_FrontPorchPlug	"Front Porch Plug" 	<lightbulb>     (ChristmasLights)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node32:switch_binary"} 
+Switch Light_Outdoor_RearDeckPlug	"Deck Plug" 	    <lightbulb>     (ChristmasLights)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node33:switch_binary"} 
 
 Dimmer Light_FF_Family_Sconces 		"Sconces [%d %%]"	<lightbulb>     (gFFFamilyLights, DownstairsLights,Scene_Evening_Items,Scene_Morning_Items,Scene_Night_Items,Scene_Work_Items,Scene_Bedtime_Items)  [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node31:switch_dimmer"}
 Color Light_FF_Family_Lamp		    "Family Lamp [%d %%]"       <rgb>	(gFFFamilyLights, EveningLights,Scene_Evening_Items,Scene_Morning_Items,Scene_Night_Items,Scene_Work_Items,Scene_Bedtime_Items) [ "Switch", "Light" ]		{ ga="Light" , listWidget="oh-colorpicker-item", channel="hue:device:001788fffe29871a:2198fa0f-c478-4553-9f66-f1e4d5309d7c:color"}
