@@ -1,25 +1,25 @@
-Dimmer        WLEDBRIDGEMAINGlobalBrightness        "Global brightness"         {channel="wled:json:483fda0cd348:globalBrightness"}
-String        WLEDBRIDGEMAINPlaylists               "Playlists"                 {channel="wled:json:483fda0cd348:playlists"}
-String        WLEDBRIDGEMAINPresets                 "Presets"                   {channel="wled:json:483fda0cd348:presets"}
-Number:Time   WLEDBRIDGEMAINTransformTime           "Transform time"            {unit="s", channel="wled:json:483fda0cd348:transformTime"}
-String        WLEDBRIDGEMAINLiveOverride            "Live override"             {channel="wled:json:483fda0cd348:liveOverride"}
-Switch        WLEDBRIDGEMAINSleep                   "Sleep timer"               {channel="wled:json:483fda0cd348:sleep"}
-String        WLEDBRIDGEMAINSleepMode               "Sleep mode"                {channel="wled:json:483fda0cd348:sleepMode"}
-Number:Time   WLEDBRIDGEMAINSleepDuration           "Sleep duration"            {unit="s", channel="wled:json:483fda0cd348:sleepDuration"}
-Dimmer        WLEDBRIDGEMAINSleepTargetBrightness   "Sleep target brightness"   {channel="wled:json:483fda0cd348:sleepTargetBrightness"}
-Switch        WLEDBRIDGEMAINSyncSend                "Sync send"                 {channel="wled:json:483fda0cd348:syncSend"}
-Switch        WLEDBRIDGEMAINSyncReceive             "Sync receive"              {channel="wled:json:483fda0cd348:syncReceive"}
+Dimmer        WLED_MAINGlobalBrightness        "Global brightness"         {channel="wled:json:483fda0cd348:globalBrightness"}
+String        WLED_MAINPlaylists               "Playlists"                 {channel="wled:json:483fda0cd348:playlists"}
+String        WLED_MAINPresets                 "Presets"                   {channel="wled:json:483fda0cd348:presets"}
+Number:Time   WLED_MAINTransformTime           "Transform time"            {unit="s", channel="wled:json:483fda0cd348:transformTime"}
+String        WLED_MAINLiveOverride            "Live override"             {channel="wled:json:483fda0cd348:liveOverride"}
+Switch        WLED_MAINSleep                   "Sleep timer"               {channel="wled:json:483fda0cd348:sleep"}
+String        WLED_MAINSleepMode               "Sleep mode"                {channel="wled:json:483fda0cd348:sleepMode"}
+Number:Time   WLED_MAINSleepDuration           "Sleep duration"            {unit="s", channel="wled:json:483fda0cd348:sleepDuration"}
+Dimmer        WLED_MAINSleepTargetBrightness   "Sleep target brightness"   {channel="wled:json:483fda0cd348:sleepTargetBrightness"}
+Switch        WLED_MAINSyncSend                "Sync send"                 {channel="wled:json:483fda0cd348:syncSend"}
+Switch        WLED_MAINSyncReceive             "Sync receive"              {channel="wled:json:483fda0cd348:syncReceive"}
 
-Color    WLEDMAINMasterControls      "Master controls"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:masterControls"}
-Dimmer   WLEDMAINSegmentBrightness   "Segment brightness"   {channel="wled:segment:483fda0cd348:483fda0cd348-0:segmentBrightness"}
-Color    WLEDMAINPrimaryColor        "Primary color"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:primaryColor"}
-Color    WLEDMAINSecondaryColor      "Secondary color"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:secondaryColor"}
-Color    WLEDMAINTertiaryColor       "Tertiary color"       {channel="wled:segment:483fda0cd348:483fda0cd348-0:tertiaryColor"}
-String   WLEDMAINPalettes            "Palettes"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:palettes"}
-String   WLEDMAINFx                  "Effect"               {channel="wled:segment:483fda0cd348:483fda0cd348-0:fx"}
-Dimmer   WLEDMAINSpeed               "Fx speed"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:speed"}
-Dimmer   WLEDMAINIntensity           "Fx intensity"         {channel="wled:segment:483fda0cd348:483fda0cd348-0:intensity"}
-Switch   WLEDMAINMirror              "Mirror effect"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:mirror"}
-Switch   WLEDMAINReverse             "Reverse direction"    {channel="wled:segment:483fda0cd348:483fda0cd348-0:reverse"}
-Number   WLEDMAINGrouping            "Grouping"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:grouping"}
-Number   WLEDMAINSpacing             "Spacing"              {channel="wled:segment:483fda0cd348:483fda0cd348-0:spacing"}
+Color    WLED_MAINMasterControls      "Master controls"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:masterControls"}
+Dimmer   WLED_MAINSegmentBrightness   "Segment brightness"   {channel="wled:segment:483fda0cd348:483fda0cd348-0:segmentBrightness"}
+Color    WLED_MAINPrimaryColor        "Primary color"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:primaryColor"}
+Color    WLED_MAINSecondaryColor      "Secondary color"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:secondaryColor"}
+Color    WLED_MAINTertiaryColor       "Tertiary color"       {channel="wled:segment:483fda0cd348:483fda0cd348-0:tertiaryColor"}
+String   WLED_MAINPalettes            "Palettes"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:palettes"}
+String   WLED_MAINFx                  "Effect"               {channel="wled:segment:483fda0cd348:483fda0cd348-0:fx"}
+Dimmer   WLED_MAINSpeed               "Fx speed"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:speed"}
+Dimmer   WLED_MAINIntensity           "Fx intensity"         {channel="wled:segment:483fda0cd348:483fda0cd348-0:intensity"}
+Switch   WLED_MAINMirror              "Mirror effect"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:mirror"}
+Switch   WLED_MAINReverse             "Reverse direction"    {channel="wled:segment:483fda0cd348:483fda0cd348-0:reverse"}
+Number   WLED_MAINGrouping            "Grouping"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:grouping"}
+Number   WLED_MAINSpacing             "Spacing"              {channel="wled:segment:483fda0cd348:483fda0cd348-0:spacing"}

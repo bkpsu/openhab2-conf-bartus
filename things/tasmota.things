@@ -30,19 +30,19 @@ Thing mqtt:topic:SonoffS31_ChristmasTreeLights "Christmas Tree" (mqtt:broker:MQT
     }    
 
 
-Thing mqtt:topic:SonoffS31_ChristmasTreeMasterLights "Christmas Tree - Master" (mqtt:broker:MQTTBroker) @ "Sonoff S31"  {
+Thing mqtt:topic:SonoffS31_ChristmasTreeFoyerLights "Christmas Tree - Foyer" (mqtt:broker:MQTTBroker) @ "Sonoff S31"  {
         Channels:
-            Type string : reachable "Reachable"             [ stateTopic="tele/ChristmasTree_Master/LWT" ]
+            Type string : reachable "Reachable"             [ stateTopic="tele/ChristmasTree_Foyer/LWT" ]
             Type switch : switch "Power" [    
-                stateTopic="stat/ChristmasTree_Master/POWER", 
-                commandTopic="cmnd/ChristmasTree_Master/power",
+                stateTopic="stat/ChristmasTree_Foyer/POWER", 
+                commandTopic="cmnd/ChristmasTree_Foyer/power",
                 ON="ON",
                 OFF="OFF"          
             ]
-            Type number : rssi "WiFi Signal Strength"       [ stateTopic="tele/ChristmasTree_Master/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
-            Type number : powerLoad "Instantaneous Power"   [ stateTopic="tele/ChristmasTree_Master/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
-            Type number : voltage "Voltage"                 [ stateTopic="tele/ChristmasTree_Master/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Voltage"]
-            Type number : energyTotal "Energy Total (kWh)"  [ stateTopic="tele/ChristmasTree_Master/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Total"]
+            Type number : rssi "WiFi Signal Strength"       [ stateTopic="tele/ChristmasTree_Foyer/STATE", transformationPattern="JSONPATH:$.Wifi.RSSI"]
+            Type number : powerLoad "Instantaneous Power"   [ stateTopic="tele/ChristmasTree_Foyer/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Power"]
+            Type number : voltage "Voltage"                 [ stateTopic="tele/ChristmasTree_Foyer/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Voltage"]
+            Type number : energyTotal "Energy Total (kWh)"  [ stateTopic="tele/ChristmasTree_Foyer/SENSOR", transformationPattern="JSONPATH:$.ENERGY.Total"]
     }    
 
 

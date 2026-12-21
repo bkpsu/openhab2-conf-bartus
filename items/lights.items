@@ -15,7 +15,7 @@ Dimmer Light_FF_Family_BottomLight  "Downstairs Light"  <lightbulb>     (gFFFami
 Dimmer Light_FF_Dining_Light        "Dining Room Light" <lightbulb>     (gFFDiningLights, Scene_Evening_Items,Scene_Morning_Items,Scene_Night_Items,Scene_Work_Items,Scene_Bedtime_Items)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node22:switch_dimmer"}
 
 Dimmer Light_FF_Foyer_Light 		"Foyer Light [%d %%]" <lightbulb>   (gFFFoyerLights)                  [ "Switch", "Light" ]	{ ga="Light" , channel="zwave:device:99f97889:node15:switch_dimmer"}
-Switch Light_FF_Foyer_Lamp		    "Foyer Lamp"		<lightbulb>     (gFFFoyerLights, NightLights)	    [ "Switch", "Light" ]		{ ga="Light" , channel="mqtt:topic:SonoffS31_FFFoyerLamp:switch"} //{mqtt=">[broker:cmnd/FF_Foyer_Lamp/power:command:*:default]],<[broker:stat/FF_Foyer_Lamp/POWER:state:default]"}
+Switch Light_FF_Foyer_Lamp		    "Foyer Lamp"		<lightbulb>     (gFFFoyerLights, NightLights, IndoorChristmasLights)	    [ "Switch", "Light" ]		{ ga="Light" , channel="mqtt:topic:SonoffS31_FFFoyerLamp:switch"} //{mqtt=">[broker:cmnd/FF_Foyer_Lamp/power:command:*:default]],<[broker:stat/FF_Foyer_Lamp/POWER:state:default]"}
 
 Dimmer Light_FF_Powder_HallLight    "Powder Hall Light" <lightbulb>     (gFFPowderLights, Scene_Evening_Items,Scene_Morning_Items,Scene_Night_Items,Scene_Work_Items,Scene_Bedtime_Items)    [ "Switch", "Light" ]		{ ga="Light" , channel="zwave:device:99f97889:node17:switch_dimmer"}
 

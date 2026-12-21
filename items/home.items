@@ -37,11 +37,12 @@ Group Sequencer "Sequencer Persist Items"
 Group PowerMeters  "Power Meters"  ["Sensor"]
 
 /* Equipment Groups */
-Group:Switch:OR(ON, OFF)	Lights 			    "All Lights [(%d)]" 		(All)
-Group:Switch:OR(ON, OFF)	NightLights   		"Night Lights [(%d)]"		(All)   { ga="Light" }
-Group:Switch:OR(ON, OFF)	EveningLights		"Evening Lights [(%d)]"		(All)   { ga="Light" }
-Group:Switch:OR(ON, OFF)	DownstairsLights	"Downstairs Lights [(%d)]"	(All)   { ga="Light" }
-Group:Switch:OR(ON, OFF)	ChristmasLights 	"Christmas Lights [(%d)]"	(All)   { ga="Light" }
+Group:Switch:OR(ON, OFF)	Lights 			        "All Lights [(%d)]" 		    (All)
+Group:Switch:OR(ON, OFF)	NightLights   		    "Night Lights [(%d)]"		    (All)   { ga="Light" }
+Group:Switch:OR(ON, OFF)	EveningLights		    "Evening Lights [(%d)]"		    (All)   { ga="Light" }
+Group:Switch:OR(ON, OFF)	DownstairsLights	    "Downstairs Lights [(%d)]"	    (All)   { ga="Light" }
+Group:Switch:OR(ON, OFF)	ChristmasLights 	    "Christmas Lights [(%d)]"	    (All)   { ga="Light" }
+Group:Switch:OR(ON, OFF)	IndoorChristmasLights 	"Indoor Christmas Lights [(%d)]"	(All)   { ga="Light" }
 
 Group:Switch:OR(ON, OFF)	OutdoorLights		"Outdoor Lights [(%d)]"		(All, Lights, Outdoor) ["Lightbulb"]   { ga="Light" }
 Group gFFFamilyLights   "Family Room Lights"    (Lights, FF_Family)     ["Lightbulb"]
@@ -163,19 +164,19 @@ Group AmbiMate_Test "AmbiMate Test"
 
 
 /* MQTT Tasmota Devices */
-Switch Sonoff_S31_1 "Christmas Tree [%s]" (FF_Family,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeLights:switch"} //{mqtt=">[broker:cmnd/ChristmasTree/power:command:*:default]],<[broker:stat/ChristmasTree/POWER:state:default]"}
+Switch Sonoff_S31_1 "Christmas Tree [%s]" (FF_Family,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeLights:switch"} //{mqtt=">[broker:cmnd/ChristmasTree/power:command:*:default]],<[broker:stat/ChristmasTree/POWER:state:default]"}
 Number:Power Sonoff_S31_1_Power "Christmas Tree Power Usage [%d %unit%]" (/*FF_Family,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeLights:powerLoad"} // {mqtt="<[broker:tele/ChristmasTree/SENSOR:state:JSONPATH($.ENERGY.Power)]"}
-Switch ChristmasTree_Master "Christmas Tree Master [%s]" (SF_Master,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeMasterLights:switch"} 
-Number:Power ChristmasTree_Master_Power "Christmas Tree Master Power Usage [%d %unit%]" (/*SF_Master,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeMasterLights:powerLoad"} 
-Switch ChristmasTree_Midlanding "Christmas Tree Midlanding [%s]" (SF_Landing,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeMidlandingLights:switch"} 
+Switch ChristmasTree_Foyer "Christmas Tree Foyer [%s]" (FF_Foyer,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeFoyerLights:switch"} 
+Number:Power ChristmasTree_Foyer_Power "Christmas Tree Foyer Power Usage [%d %unit%]" (/*FF_Foyer,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeFoyerLights:powerLoad"} 
+Switch ChristmasTree_Midlanding "Christmas Tree Midlanding [%s]" (SF_Landing,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeMidlandingLights:switch"} 
 Number:Power ChristmasTree_Midlanding_Power "Christmas Tree Midlanding Power Usage [%d %unit%]" (/*SF_Landing,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeMidlandingLights:powerLoad"} 
-Switch ChristmasTree_Landing "Christmas Tree Landing [%s]" (SF_Landing,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeLandingLights:switch"} 
+Switch ChristmasTree_Landing "Christmas Tree Landing [%s]" (SF_Landing,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeLandingLights:switch"} 
 Number:Power ChristmasTree_Landing_Power "Christmas Tree Landing Power Usage [%d %unit%]" (/*SF_Landing,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeLandingLights:powerLoad"} 
-Switch ChristmasTree_Kitchen "Christmas Tree Kitchen [%s]" (FF_Kitchen,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeKitchenLights:switch"} 
+Switch ChristmasTree_Kitchen "Christmas Tree Kitchen [%s]" (FF_Kitchen,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeKitchenLights:switch"} 
 Number:Power ChristmasTree_Kitchen_Power "Christmas Tree Kitchen Power Usage [%d %unit%]" (/*FF_Kitchen,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeKitchenLights:powerLoad"} 
-Switch ChristmasTree_Ceramic "Christmas Tree Ceramic [%s]" (FF_Kitchen,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeCeramicLights:switch"} 
+Switch ChristmasTree_Ceramic "Christmas Tree Ceramic [%s]" (FF_Kitchen,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeCeramicLights:switch"} 
 Number:Power ChristmasTree_Ceramic_Power "Christmas Tree Ceramic Power Usage [%d %unit%]" (/*FF_Kitchen,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeCeramicLights:powerLoad"} 
-Switch ChristmasTree_Dining "Christmas Tree Dining [%s]" (FF_Dining,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeDiningLights:switch"} 
+Switch ChristmasTree_Dining "Christmas Tree Dining [%s]" (FF_Dining,IndoorChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeDiningLights:switch"} 
 Number:Power ChristmasTree_Dining_Power "Christmas Tree Dining Power Usage [%d %unit%]" (/*FF_Dining,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeDiningLights:powerLoad"} 
 Switch ChristmasTree_Garage "Christmas Tree Garage [%s]" (Outdoor,ChristmasLights) ["PowerOutlet"] {ga="Outlet", channel="mqtt:topic:SonoffS31_ChristmasTreeGarageLights:switch"} 
 Number:Power ChristmasTree_Garage_Power "Christmas Tree Garage Power Usage [%d %unit%]" (/*Outdoor,*/PowerMeters) ["Measurement", "Power"] {unit="W", channel="mqtt:topic:SonoffS31_ChristmasTreeGarageLights:powerLoad"} 
