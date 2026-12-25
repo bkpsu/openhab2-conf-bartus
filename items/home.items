@@ -65,6 +65,8 @@ Group HumSensors (All)
 Switch VacationMode					"Vacation Mode"	<vacation>	(Configuration)
 Switch AwayMode						"Away Mode"			        (Configuration) {ga="Switch"}	
 Switch Christmas					"Christmas Lights"			(Configuration)
+Switch ChristmasDay                 "Christmas Day"             (Configuration)
+Switch NewYearsDay                  "New Years Day"             (Configuration)
 Switch Light_FF_Family_Sconces_Dim	"Sconce Dimmer"				(Configuration)
 Color Light_Motion_Color	        "Motion Light Color"        (Configuration)
 Color Light_Kitchen_Strip_Color     "Kitchen Strip Color"       (Configuration)

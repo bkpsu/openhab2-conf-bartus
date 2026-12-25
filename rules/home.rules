@@ -76,7 +76,7 @@ when
 	Time cron "0 0 0 * * ?"		
 then
 	/*Switch Christmas/Outdoor Night Lights*/
-	if (Christmas.state == ON)
+	if ((Christmas.state == ON) && (ChristmasDay.state == OFF) && (NewYearsDay.state == OFF))
 	{
 		ChristmasLights.sendCommand(OFF)
 		IndoorChristmasLights.sendCommand(OFF)
@@ -85,7 +85,7 @@ then
 		Light_SF_Landing_Lamp.sendCommand(20)
 		logInfo("Lights", "Christmas/Outdoor lights swapped")
 	}
-	else{
+	else if (ChristmasDay.state == OFF && NewYearsDay.state == OFF) {
 		Light_SF_Landing_Lamp.sendCommand(20)
 	}
 	/*Turn off Family room sconces*/
