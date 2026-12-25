@@ -9,6 +9,7 @@
 *.userosscache
 *.sln.docstates
 myq.cfg
+hevy.things
 solar.things
 
 # User-specific files (MonoDevelop/Xamarin Studio)

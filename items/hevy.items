@@ -1,0 +1,30 @@
+// conf/items/hevy.items  -  all Hevy items used by the dashboard page.
+// Assumes the bridge is hevy:account:me and the Latest Workout thing is hevy:latest-workout:me:latest
+// (adjust the channel IDs if your thing IDs differ).
+
+Group gHevy "Hevy" <fitness>
+
+// ---------- Account (bridge) ----------
+Number  Hevy_WorkoutCount  "Workouts logged [%d]"             <fitness> (gHevy) { channel="hevy:account:me:workout-count" }
+Number  Hevy_RoutineCount  "Routines [%d]"                    <fitness> (gHevy) { channel="hevy:account:me:routine-count" }
+String  Hevy_RoutineNames  "Routine names [%s]"               <text>    (gHevy) { channel="hevy:account:me:routine-titles" }
+
+// New: rolling statistics computed by the binding
+Number  Hevy_DaysSince     "Days since last workout [%d]"     <time>    (gHevy) { channel="hevy:account:me:days-since-last-workout" }
+Number  Hevy_Workouts7d    "Workouts, last 7 days [%d]"       <fitness> (gHevy) { channel="hevy:account:me:workouts-7d" }
+Number  Hevy_Volume7d_Kg   "Volume, last 7 days [%.0f kg]"    <fitness> (gHevy) { channel="hevy:account:me:volume-7d" }
+Number  Hevy_Volume7d_Lb   "Volume, last 7 days [%.0f lb]"    <fitness> (gHevy) { channel="hevy:account:me:volume-7d-lb" }
+
+// ---------- Latest workout ----------
+String       Hevy_Last_Id        "Workout ID [%s]"            <text>    (gHevy) { channel="hevy:latest-workout:me:latest:workout-id" }
+String       Hevy_Last_Title     "Last workout [%s]"          <fitness> (gHevy) { channel="hevy:latest-workout:me:latest:title" }
+String       Hevy_Last_Notes     "Notes [%s]"                 <text>    (gHevy) { channel="hevy:latest-workout:me:latest:description" }
+DateTime     Hevy_Last_Start     "Started [%1$tY-%1$tm-%1$td %1$tH:%1$tM]" <time> (gHevy) { channel="hevy:latest-workout:me:latest:start-time" }
+DateTime     Hevy_Last_End       "Ended [%1$tY-%1$tm-%1$td %1$tH:%1$tM]"   <time> (gHevy) { channel="hevy:latest-workout:me:latest:end-time" }
+Number:Time  Hevy_Last_Duration  "Duration [%.0f %unit%]"     <time>    (gHevy) { channel="hevy:latest-workout:me:latest:duration", unit="min" }
+Number       Hevy_Last_Exercises "Exercises [%d]"             <fitness> (gHevy) { channel="hevy:latest-workout:me:latest:exercise-count" }
+Number       Hevy_Last_Sets      "Sets [%d]"                  <fitness> (gHevy) { channel="hevy:latest-workout:me:latest:set-count" }
+Number       Hevy_Last_Volume    "Volume [%.0f kg]"           <fitness> (gHevy) { channel="hevy:latest-workout:me:latest:total-volume" }
+Number       Hevy_Last_Volume_Lb "Volume [%.0f lb]"           <fitness> (gHevy) { channel="hevy:latest-workout:me:latest:total-volume-lb" }
+// Exercise names are now separated by " | " (not a comma), e.g. "Bench Press (Barbell) | Row (Cable)"
+String       Hevy_Last_Names     "Exercises done [%s]"        <text>    (gHevy) { channel="hevy:latest-workout:me:latest:exercises" }

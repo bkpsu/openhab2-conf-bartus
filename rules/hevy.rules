@@ -1,0 +1,10 @@
+rule "Hevy workout saved"
+when
+    Channel "hevy:account:me:workout-finished" triggered
+then
+    logInfo("hevy", "New Hevy workout saved, id: " + receivedEvent)
+    // Example actions:
+    // sendNotification("you@example.com", "Workout saved: " + Hevy_Last_Title.state)
+    // Hevy_LastSavedAt.postUpdate(new DateTimeType())
+    WLED_TestPresets.postUpdate("Rainbow/Fireworks")
+end
