@@ -13,7 +13,7 @@ then
  
         val sceneState = Scene_States.members.findFirst[ GenericItem st | st.name == triggeringItem.name+"_"+i.name ]
 
-        if(sceneState !== null)
+        if(sceneState !== null && sceneState.state != NULL)
         {
 			i.sendCommand(sceneState.state.toString)
 		}
@@ -41,6 +41,11 @@ then
 	Scene_Evening_Light_SF_Landing_StaircaseLight.sendCommand(Light_SF_Landing_StaircaseLight.state as DecimalType)
 	Scene_Evening_Light_SF_Landing_Lamp.sendCommand(Light_SF_Landing_Lamp.state as HSBType)
 	Scene_Evening_Light_SF_Landing_Light.sendCommand(Light_SF_Landing_Light.state as DecimalType)
+	Scene_Evening_Light_FF_Dining_Light.sendCommand(Light_FF_Dining_Light.state as DecimalType)
+	Scene_Evening_Light_FF_Kitchen_Server_Left.sendCommand(Light_FF_Kitchen_Server_Left.state as HSBType)
+	Scene_Evening_Light_FF_Kitchen_Server_Right.sendCommand(Light_FF_Kitchen_Server_Right.state as HSBType)
+	Scene_Evening_Light_SF_Master_Chest.sendCommand(Light_SF_Master_Chest.state as HSBType)
+	Scene_Evening_Light_SF_Master_Dresser.sendCommand(Light_SF_Master_Dresser.state as HSBType)
 
     Scene_Evening_Store.postUpdate(OFF)
 end
@@ -64,6 +69,11 @@ then
 	Scene_Night_Light_SF_Landing_StaircaseLight.sendCommand(Light_SF_Landing_StaircaseLight.state as DecimalType)
 	Scene_Night_Light_SF_Landing_Lamp.sendCommand(Light_SF_Landing_Lamp.state as HSBType)
 	Scene_Night_Light_SF_Landing_Light.sendCommand(Light_SF_Landing_Light.state as DecimalType)
+	Scene_Night_Light_FF_Dining_Light.sendCommand(Light_FF_Dining_Light.state as DecimalType)
+	Scene_Night_Light_FF_Kitchen_Server_Left.sendCommand(Light_FF_Kitchen_Server_Left.state as HSBType)
+	Scene_Night_Light_FF_Kitchen_Server_Right.sendCommand(Light_FF_Kitchen_Server_Right.state as HSBType)
+	Scene_Night_Light_SF_Master_Chest.sendCommand(Light_SF_Master_Chest.state as HSBType)
+	Scene_Night_Light_SF_Master_Dresser.sendCommand(Light_SF_Master_Dresser.state as HSBType)
 
     Scene_Night_Store.postUpdate(OFF)
 end
@@ -87,6 +97,11 @@ then
 	Scene_Morning_Light_SF_Landing_StaircaseLight.sendCommand(Light_SF_Landing_StaircaseLight.state as DecimalType)
 	Scene_Morning_Light_SF_Landing_Lamp.sendCommand(Light_SF_Landing_Lamp.state as HSBType)
 	Scene_Morning_Light_SF_Landing_Light.sendCommand(Light_SF_Landing_Light.state as DecimalType)
+	Scene_Morning_Light_FF_Dining_Light.sendCommand(Light_FF_Dining_Light.state as DecimalType)
+	Scene_Morning_Light_FF_Kitchen_Server_Left.sendCommand(Light_FF_Kitchen_Server_Left.state as HSBType)
+	Scene_Morning_Light_FF_Kitchen_Server_Right.sendCommand(Light_FF_Kitchen_Server_Right.state as HSBType)
+	Scene_Morning_Light_SF_Master_Chest.sendCommand(Light_SF_Master_Chest.state as HSBType)
+	Scene_Morning_Light_SF_Master_Dresser.sendCommand(Light_SF_Master_Dresser.state as HSBType)
 
     Scene_Morning_Store.postUpdate(OFF)
 end
@@ -110,6 +125,11 @@ then
 	Scene_Work_Light_SF_Landing_StaircaseLight.sendCommand(Light_SF_Landing_StaircaseLight.state as DecimalType)
 	Scene_Work_Light_SF_Landing_Lamp.sendCommand(Light_SF_Landing_Lamp.state as HSBType)
 	Scene_Work_Light_SF_Landing_Light.sendCommand(Light_SF_Landing_Light.state as DecimalType)
+	Scene_Work_Light_FF_Dining_Light.sendCommand(Light_FF_Dining_Light.state as DecimalType)
+	Scene_Work_Light_FF_Kitchen_Server_Left.sendCommand(Light_FF_Kitchen_Server_Left.state as HSBType)
+	Scene_Work_Light_FF_Kitchen_Server_Right.sendCommand(Light_FF_Kitchen_Server_Right.state as HSBType)
+	Scene_Work_Light_SF_Master_Chest.sendCommand(Light_SF_Master_Chest.state as HSBType)
+	Scene_Work_Light_SF_Master_Dresser.sendCommand(Light_SF_Master_Dresser.state as HSBType)
 
     Scene_Work_Store.postUpdate(OFF)
 end
@@ -133,6 +153,11 @@ then
 	Scene_Bedtime_Light_SF_Landing_StaircaseLight.sendCommand(Light_SF_Landing_StaircaseLight.state as DecimalType)
 	Scene_Bedtime_Light_SF_Landing_Lamp.sendCommand(Light_SF_Landing_Lamp.state as HSBType)
 	Scene_Bedtime_Light_SF_Landing_Light.sendCommand(Light_SF_Landing_Light.state as DecimalType)
+	Scene_Bedtime_Light_FF_Dining_Light.sendCommand(Light_FF_Dining_Light.state as DecimalType)
+	Scene_Bedtime_Light_FF_Kitchen_Server_Left.sendCommand(Light_FF_Kitchen_Server_Left.state as HSBType)
+	Scene_Bedtime_Light_FF_Kitchen_Server_Right.sendCommand(Light_FF_Kitchen_Server_Right.state as HSBType)
+	Scene_Bedtime_Light_SF_Master_Chest.sendCommand(Light_SF_Master_Chest.state as HSBType)
+	Scene_Bedtime_Light_SF_Master_Dresser.sendCommand(Light_SF_Master_Dresser.state as HSBType)
 
     Scene_Bedtime_Store.postUpdate(OFF)
 end
