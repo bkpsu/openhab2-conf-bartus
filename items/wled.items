@@ -1,25 +1,759 @@
-Dimmer        WLED_MAINGlobalBrightness        "Global brightness"         {channel="wled:json:483fda0cd348:globalBrightness"}
-String        WLED_MAINPlaylists               "Playlists"                 {channel="wled:json:483fda0cd348:playlists"}
-String        WLED_MAINPresets                 "Presets"                   {channel="wled:json:483fda0cd348:presets"}
-Number:Time   WLED_MAINTransformTime           "Transform time"            {unit="s", channel="wled:json:483fda0cd348:transformTime"}
-String        WLED_MAINLiveOverride            "Live override"             {channel="wled:json:483fda0cd348:liveOverride"}
-Switch        WLED_MAINSleep                   "Sleep timer"               {channel="wled:json:483fda0cd348:sleep"}
-String        WLED_MAINSleepMode               "Sleep mode"                {channel="wled:json:483fda0cd348:sleepMode"}
-Number:Time   WLED_MAINSleepDuration           "Sleep duration"            {unit="s", channel="wled:json:483fda0cd348:sleepDuration"}
-Dimmer        WLED_MAINSleepTargetBrightness   "Sleep target brightness"   {channel="wled:json:483fda0cd348:sleepTargetBrightness"}
-Switch        WLED_MAINSyncSend                "Sync send"                 {channel="wled:json:483fda0cd348:syncSend"}
-Switch        WLED_MAINSyncReceive             "Sync receive"              {channel="wled:json:483fda0cd348:syncReceive"}
+Group gWLEDStatus
+Group gWLEDCurrent
 
-Color    WLED_MAINMasterControls      "Master controls"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:masterControls"}
-Dimmer   WLED_MAINSegmentBrightness   "Segment brightness"   {channel="wled:segment:483fda0cd348:483fda0cd348-0:segmentBrightness"}
-Color    WLED_MAINPrimaryColor        "Primary color"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:primaryColor"}
-Color    WLED_MAINSecondaryColor      "Secondary color"      {channel="wled:segment:483fda0cd348:483fda0cd348-0:secondaryColor"}
-Color    WLED_MAINTertiaryColor       "Tertiary color"       {channel="wled:segment:483fda0cd348:483fda0cd348-0:tertiaryColor"}
-String   WLED_MAINPalettes            "Palettes"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:palettes"}
-String   WLED_MAINFx                  "Effect"               {channel="wled:segment:483fda0cd348:483fda0cd348-0:fx"}
-Dimmer   WLED_MAINSpeed               "Fx speed"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:speed"}
-Dimmer   WLED_MAINIntensity           "Fx intensity"         {channel="wled:segment:483fda0cd348:483fda0cd348-0:intensity"}
-Switch   WLED_MAINMirror              "Mirror effect"        {channel="wled:segment:483fda0cd348:483fda0cd348-0:mirror"}
-Switch   WLED_MAINReverse             "Reverse direction"    {channel="wled:segment:483fda0cd348:483fda0cd348-0:reverse"}
-Number   WLED_MAINGrouping            "Grouping"             {channel="wled:segment:483fda0cd348:483fda0cd348-0:grouping"}
-Number   WLED_MAINSpacing             "Spacing"              {channel="wled:segment:483fda0cd348:483fda0cd348-0:spacing"}
+String WLED_SummaryOnline    "Online"
+String WLED_SummarySync      "In sync"
+Number WLED_SummaryWifi      "Weak Wi-Fi"
+Number WLED_SummaryAttention "Need attention"
+String WLED_SummaryCurrent   "Total current"
+Switch WLED_ResetPeaks       "Reset peaks"
+
+// ---- WLED Main ----
+Dimmer        WLED_MAINGlobalBrightness                     "Global brightness" {channel="wled:json:483fda0cd348:globalBrightness"}
+String        WLED_MAINPlaylists                            "Playlists" {channel="wled:json:483fda0cd348:playlists"}
+String        WLED_MAINPresets                              "Presets" {channel="wled:json:483fda0cd348:presets"}
+Number:Time   WLED_MAINTransformTime                        "Transform time" {unit="s", channel="wled:json:483fda0cd348:transformTime"}
+String        WLED_MAINLiveOverride                         "Live override" {channel="wled:json:483fda0cd348:liveOverride"}
+Switch        WLED_MAINSleep                                "Sleep timer" {channel="wled:json:483fda0cd348:sleep"}
+String        WLED_MAINSleepMode                            "Sleep mode" {channel="wled:json:483fda0cd348:sleepMode"}
+Number:Time   WLED_MAINSleepDuration                        "Sleep duration" {unit="s", channel="wled:json:483fda0cd348:sleepDuration"}
+Dimmer        WLED_MAINSleepTargetBrightness                "Sleep target brightness" {channel="wled:json:483fda0cd348:sleepTargetBrightness"}
+Switch        WLED_MAINSyncSend                             "Sync send" {channel="wled:json:483fda0cd348:syncSend"}
+Switch        WLED_MAINSyncReceive                          "Sync receive" {channel="wled:json:483fda0cd348:syncReceive"}
+Color         WLED_MAINMasterControls                       "Master controls" {channel="wled:segment:483fda0cd348:483fda0cd348-0:masterControls"}
+Dimmer        WLED_MAINSegmentBrightness                    "Segment brightness" {channel="wled:segment:483fda0cd348:483fda0cd348-0:segmentBrightness"}
+Color         WLED_MAINPrimaryColor                         "Primary color" {channel="wled:segment:483fda0cd348:483fda0cd348-0:primaryColor"}
+Color         WLED_MAINSecondaryColor                       "Secondary color" {channel="wled:segment:483fda0cd348:483fda0cd348-0:secondaryColor"}
+Color         WLED_MAINTertiaryColor                        "Tertiary color" {channel="wled:segment:483fda0cd348:483fda0cd348-0:tertiaryColor"}
+String        WLED_MAINPalettes                             "Palettes" {channel="wled:segment:483fda0cd348:483fda0cd348-0:palettes"}
+String        WLED_MAINFx                                   "Effect" {channel="wled:segment:483fda0cd348:483fda0cd348-0:fx"}
+Dimmer        WLED_MAINSpeed                                "Fx speed" {channel="wled:segment:483fda0cd348:483fda0cd348-0:speed"}
+Dimmer        WLED_MAINIntensity                            "Fx intensity" {channel="wled:segment:483fda0cd348:483fda0cd348-0:intensity"}
+Switch        WLED_MAINMirror                               "Mirror effect" {channel="wled:segment:483fda0cd348:483fda0cd348-0:mirror"}
+Switch        WLED_MAINReverse                              "Reverse direction" {channel="wled:segment:483fda0cd348:483fda0cd348-0:reverse"}
+Number        WLED_MAINGrouping                             "Grouping" {channel="wled:segment:483fda0cd348:483fda0cd348-0:grouping"}
+Number        WLED_MAINSpacing                              "Spacing" {channel="wled:segment:483fda0cd348:483fda0cd348-0:spacing"}
+Number:Dimensionless WLED_MAINWifiSignal                      "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:483fda0cd348:wifiSignal"}
+Number:ElectricCurrent WLED_MAINCurrent                         "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:483fda0cd348:estimatedCurrent"}
+Number:ElectricCurrent WLED_MAINMaxCurrent                      "Peak current [%.2f A]" {unit="A"}
+String        WLED_MAINStatus                               "WLED Main" (gWLEDStatus)
+
+// ---- WLED Test ----
+Dimmer        WLED_TestGlobalBrightness                     "Global brightness" {channel="wled:json:345f45e75478:globalBrightness"}
+String        WLED_TestPlaylists                            "Playlists" {channel="wled:json:345f45e75478:playlists"}
+String        WLED_TestPresets                              "Presets" {channel="wled:json:345f45e75478:presets"}
+Number:Time   WLED_TestTransformTime                        "Transform time" {unit="s", channel="wled:json:345f45e75478:transformTime"}
+String        WLED_TestLiveOverride                         "Live override" {channel="wled:json:345f45e75478:liveOverride"}
+Switch        WLED_TestSleep                                "Sleep timer" {channel="wled:json:345f45e75478:sleep"}
+String        WLED_TestSleepMode                            "Sleep mode" {channel="wled:json:345f45e75478:sleepMode"}
+Number:Time   WLED_TestSleepDuration                        "Sleep duration" {unit="s", channel="wled:json:345f45e75478:sleepDuration"}
+Dimmer        WLED_TestSleepTargetBrightness                "Sleep target brightness" {channel="wled:json:345f45e75478:sleepTargetBrightness"}
+Switch        WLED_TestSyncSend                             "Sync send" {channel="wled:json:345f45e75478:syncSend"}
+Switch        WLED_TestSyncReceive                          "Sync receive" {channel="wled:json:345f45e75478:syncReceive"}
+Color         WLED_TestMasterControls                       "Master controls" {channel="wled:segment:345f45e75478:345f45e75478-0:masterControls"}
+Dimmer        WLED_TestSegmentBrightness                    "Segment brightness" {channel="wled:segment:345f45e75478:345f45e75478-0:segmentBrightness"}
+Color         WLED_TestPrimaryColor                         "Primary color" {channel="wled:segment:345f45e75478:345f45e75478-0:primaryColor"}
+Color         WLED_TestSecondaryColor                       "Secondary color" {channel="wled:segment:345f45e75478:345f45e75478-0:secondaryColor"}
+Color         WLED_TestTertiaryColor                        "Tertiary color" {channel="wled:segment:345f45e75478:345f45e75478-0:tertiaryColor"}
+String        WLED_TestPalettes                             "Palettes" {channel="wled:segment:345f45e75478:345f45e75478-0:palettes"}
+String        WLED_TestFx                                   "Effect" {channel="wled:segment:345f45e75478:345f45e75478-0:fx"}
+Dimmer        WLED_TestSpeed                                "Fx speed" {channel="wled:segment:345f45e75478:345f45e75478-0:speed"}
+Dimmer        WLED_TestIntensity                            "Fx intensity" {channel="wled:segment:345f45e75478:345f45e75478-0:intensity"}
+Switch        WLED_TestMirror                               "Mirror effect" {channel="wled:segment:345f45e75478:345f45e75478-0:mirror"}
+Switch        WLED_TestReverse                              "Reverse direction" {channel="wled:segment:345f45e75478:345f45e75478-0:reverse"}
+Number        WLED_TestGrouping                             "Grouping" {channel="wled:segment:345f45e75478:345f45e75478-0:grouping"}
+Number        WLED_TestSpacing                              "Spacing" {channel="wled:segment:345f45e75478:345f45e75478-0:spacing"}
+Number:Dimensionless WLED_TestWifiSignal                      "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:345f45e75478:wifiSignal"}
+Number:ElectricCurrent WLED_TestCurrent                         "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:345f45e75478:estimatedCurrent"}
+Number:ElectricCurrent WLED_TestMaxCurrent                      "Peak current [%.2f A]" {unit="A"}
+String        WLED_TestStatus                               "WLED Test" (gWLEDStatus)
+
+// ---- FF Dining Window ----
+Dimmer        WLED_FF_Dining_WindowGlobalBrightness         "Global brightness" {channel="wled:json:209BA986EF28:globalBrightness"}
+String        WLED_FF_Dining_WindowPlaylists                "Playlists" {channel="wled:json:209BA986EF28:playlists"}
+String        WLED_FF_Dining_WindowPresets                  "Presets" {channel="wled:json:209BA986EF28:presets"}
+Number:Time   WLED_FF_Dining_WindowTransformTime            "Transform time" {unit="s", channel="wled:json:209BA986EF28:transformTime"}
+String        WLED_FF_Dining_WindowLiveOverride             "Live override" {channel="wled:json:209BA986EF28:liveOverride"}
+Switch        WLED_FF_Dining_WindowSleep                    "Sleep timer" {channel="wled:json:209BA986EF28:sleep"}
+String        WLED_FF_Dining_WindowSleepMode                "Sleep mode" {channel="wled:json:209BA986EF28:sleepMode"}
+Number:Time   WLED_FF_Dining_WindowSleepDuration            "Sleep duration" {unit="s", channel="wled:json:209BA986EF28:sleepDuration"}
+Dimmer        WLED_FF_Dining_WindowSleepTargetBrightness    "Sleep target brightness" {channel="wled:json:209BA986EF28:sleepTargetBrightness"}
+Switch        WLED_FF_Dining_WindowSyncSend                 "Sync send" {channel="wled:json:209BA986EF28:syncSend"}
+Switch        WLED_FF_Dining_WindowSyncReceive              "Sync receive" {channel="wled:json:209BA986EF28:syncReceive"}
+Color         WLED_FF_Dining_WindowMasterControls           "Master controls" {channel="wled:segment:209BA986EF28:209BA986EF28-0:masterControls"}
+Dimmer        WLED_FF_Dining_WindowSegmentBrightness        "Segment brightness" {channel="wled:segment:209BA986EF28:209BA986EF28-0:segmentBrightness"}
+Color         WLED_FF_Dining_WindowPrimaryColor             "Primary color" {channel="wled:segment:209BA986EF28:209BA986EF28-0:primaryColor"}
+Color         WLED_FF_Dining_WindowSecondaryColor           "Secondary color" {channel="wled:segment:209BA986EF28:209BA986EF28-0:secondaryColor"}
+Color         WLED_FF_Dining_WindowTertiaryColor            "Tertiary color" {channel="wled:segment:209BA986EF28:209BA986EF28-0:tertiaryColor"}
+String        WLED_FF_Dining_WindowPalettes                 "Palettes" {channel="wled:segment:209BA986EF28:209BA986EF28-0:palettes"}
+String        WLED_FF_Dining_WindowFx                       "Effect" {channel="wled:segment:209BA986EF28:209BA986EF28-0:fx"}
+Dimmer        WLED_FF_Dining_WindowSpeed                    "Fx speed" {channel="wled:segment:209BA986EF28:209BA986EF28-0:speed"}
+Dimmer        WLED_FF_Dining_WindowIntensity                "Fx intensity" {channel="wled:segment:209BA986EF28:209BA986EF28-0:intensity"}
+Switch        WLED_FF_Dining_WindowMirror                   "Mirror effect" {channel="wled:segment:209BA986EF28:209BA986EF28-0:mirror"}
+Switch        WLED_FF_Dining_WindowReverse                  "Reverse direction" {channel="wled:segment:209BA986EF28:209BA986EF28-0:reverse"}
+Number        WLED_FF_Dining_WindowGrouping                 "Grouping" {channel="wled:segment:209BA986EF28:209BA986EF28-0:grouping"}
+Number        WLED_FF_Dining_WindowSpacing                  "Spacing" {channel="wled:segment:209BA986EF28:209BA986EF28-0:spacing"}
+Number:Dimensionless WLED_FF_Dining_WindowWifiSignal          "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:209BA986EF28:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Dining_WindowCurrent             "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:209BA986EF28:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Dining_WindowMaxCurrent          "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Dining_WindowStatus                   "FF Dining Window" (gWLEDStatus)
+
+// ---- FF Front Door ----
+Dimmer        WLED_FF_Front_DoorGlobalBrightness            "Global brightness" {channel="wled:json:A0B7652663A4:globalBrightness"}
+String        WLED_FF_Front_DoorPlaylists                   "Playlists" {channel="wled:json:A0B7652663A4:playlists"}
+String        WLED_FF_Front_DoorPresets                     "Presets" {channel="wled:json:A0B7652663A4:presets"}
+Number:Time   WLED_FF_Front_DoorTransformTime               "Transform time" {unit="s", channel="wled:json:A0B7652663A4:transformTime"}
+String        WLED_FF_Front_DoorLiveOverride                "Live override" {channel="wled:json:A0B7652663A4:liveOverride"}
+Switch        WLED_FF_Front_DoorSleep                       "Sleep timer" {channel="wled:json:A0B7652663A4:sleep"}
+String        WLED_FF_Front_DoorSleepMode                   "Sleep mode" {channel="wled:json:A0B7652663A4:sleepMode"}
+Number:Time   WLED_FF_Front_DoorSleepDuration               "Sleep duration" {unit="s", channel="wled:json:A0B7652663A4:sleepDuration"}
+Dimmer        WLED_FF_Front_DoorSleepTargetBrightness       "Sleep target brightness" {channel="wled:json:A0B7652663A4:sleepTargetBrightness"}
+Switch        WLED_FF_Front_DoorSyncSend                    "Sync send" {channel="wled:json:A0B7652663A4:syncSend"}
+Switch        WLED_FF_Front_DoorSyncReceive                 "Sync receive" {channel="wled:json:A0B7652663A4:syncReceive"}
+Color         WLED_FF_Front_DoorMasterControls              "Master controls" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:masterControls"}
+Dimmer        WLED_FF_Front_DoorSegmentBrightness           "Segment brightness" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:segmentBrightness"}
+Color         WLED_FF_Front_DoorPrimaryColor                "Primary color" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:primaryColor"}
+Color         WLED_FF_Front_DoorSecondaryColor              "Secondary color" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:secondaryColor"}
+Color         WLED_FF_Front_DoorTertiaryColor               "Tertiary color" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:tertiaryColor"}
+String        WLED_FF_Front_DoorPalettes                    "Palettes" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:palettes"}
+String        WLED_FF_Front_DoorFx                          "Effect" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:fx"}
+Dimmer        WLED_FF_Front_DoorSpeed                       "Fx speed" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:speed"}
+Dimmer        WLED_FF_Front_DoorIntensity                   "Fx intensity" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:intensity"}
+Switch        WLED_FF_Front_DoorMirror                      "Mirror effect" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:mirror"}
+Switch        WLED_FF_Front_DoorReverse                     "Reverse direction" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:reverse"}
+Number        WLED_FF_Front_DoorGrouping                    "Grouping" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:grouping"}
+Number        WLED_FF_Front_DoorSpacing                     "Spacing" {channel="wled:segment:A0B7652663A4:A0B7652663A4-0:spacing"}
+Number:Dimensionless WLED_FF_Front_DoorWifiSignal             "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:A0B7652663A4:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Front_DoorCurrent                "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:A0B7652663A4:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Front_DoorMaxCurrent             "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Front_DoorStatus                      "FF Front Door" (gWLEDStatus)
+
+// ---- FF Garage Door ----
+Dimmer        WLED_FF_Garage_DoorGlobalBrightness           "Global brightness" {channel="wled:json:345F45E77140:globalBrightness"}
+String        WLED_FF_Garage_DoorPlaylists                  "Playlists" {channel="wled:json:345F45E77140:playlists"}
+String        WLED_FF_Garage_DoorPresets                    "Presets" {channel="wled:json:345F45E77140:presets"}
+Number:Time   WLED_FF_Garage_DoorTransformTime              "Transform time" {unit="s", channel="wled:json:345F45E77140:transformTime"}
+String        WLED_FF_Garage_DoorLiveOverride               "Live override" {channel="wled:json:345F45E77140:liveOverride"}
+Switch        WLED_FF_Garage_DoorSleep                      "Sleep timer" {channel="wled:json:345F45E77140:sleep"}
+String        WLED_FF_Garage_DoorSleepMode                  "Sleep mode" {channel="wled:json:345F45E77140:sleepMode"}
+Number:Time   WLED_FF_Garage_DoorSleepDuration              "Sleep duration" {unit="s", channel="wled:json:345F45E77140:sleepDuration"}
+Dimmer        WLED_FF_Garage_DoorSleepTargetBrightness      "Sleep target brightness" {channel="wled:json:345F45E77140:sleepTargetBrightness"}
+Switch        WLED_FF_Garage_DoorSyncSend                   "Sync send" {channel="wled:json:345F45E77140:syncSend"}
+Switch        WLED_FF_Garage_DoorSyncReceive                "Sync receive" {channel="wled:json:345F45E77140:syncReceive"}
+Color         WLED_FF_Garage_DoorMasterControls             "Master controls" {channel="wled:segment:345F45E77140:345F45E77140-0:masterControls"}
+Dimmer        WLED_FF_Garage_DoorSegmentBrightness          "Segment brightness" {channel="wled:segment:345F45E77140:345F45E77140-0:segmentBrightness"}
+Color         WLED_FF_Garage_DoorPrimaryColor               "Primary color" {channel="wled:segment:345F45E77140:345F45E77140-0:primaryColor"}
+Color         WLED_FF_Garage_DoorSecondaryColor             "Secondary color" {channel="wled:segment:345F45E77140:345F45E77140-0:secondaryColor"}
+Color         WLED_FF_Garage_DoorTertiaryColor              "Tertiary color" {channel="wled:segment:345F45E77140:345F45E77140-0:tertiaryColor"}
+String        WLED_FF_Garage_DoorPalettes                   "Palettes" {channel="wled:segment:345F45E77140:345F45E77140-0:palettes"}
+String        WLED_FF_Garage_DoorFx                         "Effect" {channel="wled:segment:345F45E77140:345F45E77140-0:fx"}
+Dimmer        WLED_FF_Garage_DoorSpeed                      "Fx speed" {channel="wled:segment:345F45E77140:345F45E77140-0:speed"}
+Dimmer        WLED_FF_Garage_DoorIntensity                  "Fx intensity" {channel="wled:segment:345F45E77140:345F45E77140-0:intensity"}
+Switch        WLED_FF_Garage_DoorMirror                     "Mirror effect" {channel="wled:segment:345F45E77140:345F45E77140-0:mirror"}
+Switch        WLED_FF_Garage_DoorReverse                    "Reverse direction" {channel="wled:segment:345F45E77140:345F45E77140-0:reverse"}
+Number        WLED_FF_Garage_DoorGrouping                   "Grouping" {channel="wled:segment:345F45E77140:345F45E77140-0:grouping"}
+Number        WLED_FF_Garage_DoorSpacing                    "Spacing" {channel="wled:segment:345F45E77140:345F45E77140-0:spacing"}
+Number:Dimensionless WLED_FF_Garage_DoorWifiSignal            "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:345F45E77140:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Garage_DoorCurrent               "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:345F45E77140:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Garage_DoorMaxCurrent            "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Garage_DoorStatus                     "FF Garage Door" (gWLEDStatus)
+
+// ---- FF Garage Window ----
+Dimmer        WLED_FF_Garage_WindowGlobalBrightness         "Global brightness" {channel="wled:json:F8B3B73A9BA8:globalBrightness"}
+String        WLED_FF_Garage_WindowPlaylists                "Playlists" {channel="wled:json:F8B3B73A9BA8:playlists"}
+String        WLED_FF_Garage_WindowPresets                  "Presets" {channel="wled:json:F8B3B73A9BA8:presets"}
+Number:Time   WLED_FF_Garage_WindowTransformTime            "Transform time" {unit="s", channel="wled:json:F8B3B73A9BA8:transformTime"}
+String        WLED_FF_Garage_WindowLiveOverride             "Live override" {channel="wled:json:F8B3B73A9BA8:liveOverride"}
+Switch        WLED_FF_Garage_WindowSleep                    "Sleep timer" {channel="wled:json:F8B3B73A9BA8:sleep"}
+String        WLED_FF_Garage_WindowSleepMode                "Sleep mode" {channel="wled:json:F8B3B73A9BA8:sleepMode"}
+Number:Time   WLED_FF_Garage_WindowSleepDuration            "Sleep duration" {unit="s", channel="wled:json:F8B3B73A9BA8:sleepDuration"}
+Dimmer        WLED_FF_Garage_WindowSleepTargetBrightness    "Sleep target brightness" {channel="wled:json:F8B3B73A9BA8:sleepTargetBrightness"}
+Switch        WLED_FF_Garage_WindowSyncSend                 "Sync send" {channel="wled:json:F8B3B73A9BA8:syncSend"}
+Switch        WLED_FF_Garage_WindowSyncReceive              "Sync receive" {channel="wled:json:F8B3B73A9BA8:syncReceive"}
+Color         WLED_FF_Garage_WindowMasterControls           "Master controls" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:masterControls"}
+Dimmer        WLED_FF_Garage_WindowSegmentBrightness        "Segment brightness" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:segmentBrightness"}
+Color         WLED_FF_Garage_WindowPrimaryColor             "Primary color" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:primaryColor"}
+Color         WLED_FF_Garage_WindowSecondaryColor           "Secondary color" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:secondaryColor"}
+Color         WLED_FF_Garage_WindowTertiaryColor            "Tertiary color" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:tertiaryColor"}
+String        WLED_FF_Garage_WindowPalettes                 "Palettes" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:palettes"}
+String        WLED_FF_Garage_WindowFx                       "Effect" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:fx"}
+Dimmer        WLED_FF_Garage_WindowSpeed                    "Fx speed" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:speed"}
+Dimmer        WLED_FF_Garage_WindowIntensity                "Fx intensity" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:intensity"}
+Switch        WLED_FF_Garage_WindowMirror                   "Mirror effect" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:mirror"}
+Switch        WLED_FF_Garage_WindowReverse                  "Reverse direction" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:reverse"}
+Number        WLED_FF_Garage_WindowGrouping                 "Grouping" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:grouping"}
+Number        WLED_FF_Garage_WindowSpacing                  "Spacing" {channel="wled:segment:F8B3B73A9BA8:F8B3B73A9BA8-0:spacing"}
+Number:Dimensionless WLED_FF_Garage_WindowWifiSignal          "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:F8B3B73A9BA8:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Garage_WindowCurrent             "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:F8B3B73A9BA8:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Garage_WindowMaxCurrent          "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Garage_WindowStatus                   "FF Garage Window" (gWLEDStatus)
+
+// ---- FF Kitchen ----
+Dimmer        WLED_FF_KitchenGlobalBrightness               "Global brightness" {channel="wled:json:20500D4F0698:globalBrightness"}
+String        WLED_FF_KitchenPlaylists                      "Playlists" {channel="wled:json:20500D4F0698:playlists"}
+String        WLED_FF_KitchenPresets                        "Presets" {channel="wled:json:20500D4F0698:presets"}
+Number:Time   WLED_FF_KitchenTransformTime                  "Transform time" {unit="s", channel="wled:json:20500D4F0698:transformTime"}
+String        WLED_FF_KitchenLiveOverride                   "Live override" {channel="wled:json:20500D4F0698:liveOverride"}
+Switch        WLED_FF_KitchenSleep                          "Sleep timer" {channel="wled:json:20500D4F0698:sleep"}
+String        WLED_FF_KitchenSleepMode                      "Sleep mode" {channel="wled:json:20500D4F0698:sleepMode"}
+Number:Time   WLED_FF_KitchenSleepDuration                  "Sleep duration" {unit="s", channel="wled:json:20500D4F0698:sleepDuration"}
+Dimmer        WLED_FF_KitchenSleepTargetBrightness          "Sleep target brightness" {channel="wled:json:20500D4F0698:sleepTargetBrightness"}
+Switch        WLED_FF_KitchenSyncSend                       "Sync send" {channel="wled:json:20500D4F0698:syncSend"}
+Switch        WLED_FF_KitchenSyncReceive                    "Sync receive" {channel="wled:json:20500D4F0698:syncReceive"}
+Color         WLED_FF_KitchenMasterControls                 "Master controls" {channel="wled:segment:20500D4F0698:20500D4F0698-0:masterControls"}
+Dimmer        WLED_FF_KitchenSegmentBrightness              "Segment brightness" {channel="wled:segment:20500D4F0698:20500D4F0698-0:segmentBrightness"}
+Color         WLED_FF_KitchenPrimaryColor                   "Primary color" {channel="wled:segment:20500D4F0698:20500D4F0698-0:primaryColor"}
+Color         WLED_FF_KitchenSecondaryColor                 "Secondary color" {channel="wled:segment:20500D4F0698:20500D4F0698-0:secondaryColor"}
+Color         WLED_FF_KitchenTertiaryColor                  "Tertiary color" {channel="wled:segment:20500D4F0698:20500D4F0698-0:tertiaryColor"}
+String        WLED_FF_KitchenPalettes                       "Palettes" {channel="wled:segment:20500D4F0698:20500D4F0698-0:palettes"}
+String        WLED_FF_KitchenFx                             "Effect" {channel="wled:segment:20500D4F0698:20500D4F0698-0:fx"}
+Dimmer        WLED_FF_KitchenSpeed                          "Fx speed" {channel="wled:segment:20500D4F0698:20500D4F0698-0:speed"}
+Dimmer        WLED_FF_KitchenIntensity                      "Fx intensity" {channel="wled:segment:20500D4F0698:20500D4F0698-0:intensity"}
+Switch        WLED_FF_KitchenMirror                         "Mirror effect" {channel="wled:segment:20500D4F0698:20500D4F0698-0:mirror"}
+Switch        WLED_FF_KitchenReverse                        "Reverse direction" {channel="wled:segment:20500D4F0698:20500D4F0698-0:reverse"}
+Number        WLED_FF_KitchenGrouping                       "Grouping" {channel="wled:segment:20500D4F0698:20500D4F0698-0:grouping"}
+Number        WLED_FF_KitchenSpacing                        "Spacing" {channel="wled:segment:20500D4F0698:20500D4F0698-0:spacing"}
+Number:Dimensionless WLED_FF_KitchenWifiSignal                "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4F0698:wifiSignal"}
+Number:ElectricCurrent WLED_FF_KitchenCurrent                   "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4F0698:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_KitchenMaxCurrent                "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_KitchenStatus                         "FF Kitchen" (gWLEDStatus)
+
+// ---- FF KitchenDoor ----
+Dimmer        WLED_FF_KitchenDoorGlobalBrightness           "Global brightness" {channel="wled:json:20500D4E0464:globalBrightness"}
+String        WLED_FF_KitchenDoorPlaylists                  "Playlists" {channel="wled:json:20500D4E0464:playlists"}
+String        WLED_FF_KitchenDoorPresets                    "Presets" {channel="wled:json:20500D4E0464:presets"}
+Number:Time   WLED_FF_KitchenDoorTransformTime              "Transform time" {unit="s", channel="wled:json:20500D4E0464:transformTime"}
+String        WLED_FF_KitchenDoorLiveOverride               "Live override" {channel="wled:json:20500D4E0464:liveOverride"}
+Switch        WLED_FF_KitchenDoorSleep                      "Sleep timer" {channel="wled:json:20500D4E0464:sleep"}
+String        WLED_FF_KitchenDoorSleepMode                  "Sleep mode" {channel="wled:json:20500D4E0464:sleepMode"}
+Number:Time   WLED_FF_KitchenDoorSleepDuration              "Sleep duration" {unit="s", channel="wled:json:20500D4E0464:sleepDuration"}
+Dimmer        WLED_FF_KitchenDoorSleepTargetBrightness      "Sleep target brightness" {channel="wled:json:20500D4E0464:sleepTargetBrightness"}
+Switch        WLED_FF_KitchenDoorSyncSend                   "Sync send" {channel="wled:json:20500D4E0464:syncSend"}
+Switch        WLED_FF_KitchenDoorSyncReceive                "Sync receive" {channel="wled:json:20500D4E0464:syncReceive"}
+Color         WLED_FF_KitchenDoorMasterControls             "Master controls" {channel="wled:segment:20500D4E0464:20500D4E0464-0:masterControls"}
+Dimmer        WLED_FF_KitchenDoorSegmentBrightness          "Segment brightness" {channel="wled:segment:20500D4E0464:20500D4E0464-0:segmentBrightness"}
+Color         WLED_FF_KitchenDoorPrimaryColor               "Primary color" {channel="wled:segment:20500D4E0464:20500D4E0464-0:primaryColor"}
+Color         WLED_FF_KitchenDoorSecondaryColor             "Secondary color" {channel="wled:segment:20500D4E0464:20500D4E0464-0:secondaryColor"}
+Color         WLED_FF_KitchenDoorTertiaryColor              "Tertiary color" {channel="wled:segment:20500D4E0464:20500D4E0464-0:tertiaryColor"}
+String        WLED_FF_KitchenDoorPalettes                   "Palettes" {channel="wled:segment:20500D4E0464:20500D4E0464-0:palettes"}
+String        WLED_FF_KitchenDoorFx                         "Effect" {channel="wled:segment:20500D4E0464:20500D4E0464-0:fx"}
+Dimmer        WLED_FF_KitchenDoorSpeed                      "Fx speed" {channel="wled:segment:20500D4E0464:20500D4E0464-0:speed"}
+Dimmer        WLED_FF_KitchenDoorIntensity                  "Fx intensity" {channel="wled:segment:20500D4E0464:20500D4E0464-0:intensity"}
+Switch        WLED_FF_KitchenDoorMirror                     "Mirror effect" {channel="wled:segment:20500D4E0464:20500D4E0464-0:mirror"}
+Switch        WLED_FF_KitchenDoorReverse                    "Reverse direction" {channel="wled:segment:20500D4E0464:20500D4E0464-0:reverse"}
+Number        WLED_FF_KitchenDoorGrouping                   "Grouping" {channel="wled:segment:20500D4E0464:20500D4E0464-0:grouping"}
+Number        WLED_FF_KitchenDoorSpacing                    "Spacing" {channel="wled:segment:20500D4E0464:20500D4E0464-0:spacing"}
+Number:Dimensionless WLED_FF_KitchenDoorWifiSignal            "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4E0464:wifiSignal"}
+Number:ElectricCurrent WLED_FF_KitchenDoorCurrent               "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4E0464:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_KitchenDoorMaxCurrent            "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_KitchenDoorStatus                     "FF KitchenDoor" (gWLEDStatus)
+
+// ---- FF Office Window ----
+Dimmer        WLED_FF_Office_WindowGlobalBrightness         "Global brightness" {channel="wled:json:345F45E72D08:globalBrightness"}
+String        WLED_FF_Office_WindowPlaylists                "Playlists" {channel="wled:json:345F45E72D08:playlists"}
+String        WLED_FF_Office_WindowPresets                  "Presets" {channel="wled:json:345F45E72D08:presets"}
+Number:Time   WLED_FF_Office_WindowTransformTime            "Transform time" {unit="s", channel="wled:json:345F45E72D08:transformTime"}
+String        WLED_FF_Office_WindowLiveOverride             "Live override" {channel="wled:json:345F45E72D08:liveOverride"}
+Switch        WLED_FF_Office_WindowSleep                    "Sleep timer" {channel="wled:json:345F45E72D08:sleep"}
+String        WLED_FF_Office_WindowSleepMode                "Sleep mode" {channel="wled:json:345F45E72D08:sleepMode"}
+Number:Time   WLED_FF_Office_WindowSleepDuration            "Sleep duration" {unit="s", channel="wled:json:345F45E72D08:sleepDuration"}
+Dimmer        WLED_FF_Office_WindowSleepTargetBrightness    "Sleep target brightness" {channel="wled:json:345F45E72D08:sleepTargetBrightness"}
+Switch        WLED_FF_Office_WindowSyncSend                 "Sync send" {channel="wled:json:345F45E72D08:syncSend"}
+Switch        WLED_FF_Office_WindowSyncReceive              "Sync receive" {channel="wled:json:345F45E72D08:syncReceive"}
+Color         WLED_FF_Office_WindowMasterControls           "Master controls" {channel="wled:segment:345F45E72D08:345F45E72D08-0:masterControls"}
+Dimmer        WLED_FF_Office_WindowSegmentBrightness        "Segment brightness" {channel="wled:segment:345F45E72D08:345F45E72D08-0:segmentBrightness"}
+Color         WLED_FF_Office_WindowPrimaryColor             "Primary color" {channel="wled:segment:345F45E72D08:345F45E72D08-0:primaryColor"}
+Color         WLED_FF_Office_WindowSecondaryColor           "Secondary color" {channel="wled:segment:345F45E72D08:345F45E72D08-0:secondaryColor"}
+Color         WLED_FF_Office_WindowTertiaryColor            "Tertiary color" {channel="wled:segment:345F45E72D08:345F45E72D08-0:tertiaryColor"}
+String        WLED_FF_Office_WindowPalettes                 "Palettes" {channel="wled:segment:345F45E72D08:345F45E72D08-0:palettes"}
+String        WLED_FF_Office_WindowFx                       "Effect" {channel="wled:segment:345F45E72D08:345F45E72D08-0:fx"}
+Dimmer        WLED_FF_Office_WindowSpeed                    "Fx speed" {channel="wled:segment:345F45E72D08:345F45E72D08-0:speed"}
+Dimmer        WLED_FF_Office_WindowIntensity                "Fx intensity" {channel="wled:segment:345F45E72D08:345F45E72D08-0:intensity"}
+Switch        WLED_FF_Office_WindowMirror                   "Mirror effect" {channel="wled:segment:345F45E72D08:345F45E72D08-0:mirror"}
+Switch        WLED_FF_Office_WindowReverse                  "Reverse direction" {channel="wled:segment:345F45E72D08:345F45E72D08-0:reverse"}
+Number        WLED_FF_Office_WindowGrouping                 "Grouping" {channel="wled:segment:345F45E72D08:345F45E72D08-0:grouping"}
+Number        WLED_FF_Office_WindowSpacing                  "Spacing" {channel="wled:segment:345F45E72D08:345F45E72D08-0:spacing"}
+Number:Dimensionless WLED_FF_Office_WindowWifiSignal          "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:345F45E72D08:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Office_WindowCurrent             "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:345F45E72D08:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Office_WindowMaxCurrent          "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Office_WindowStatus                   "FF Office Window" (gWLEDStatus)
+
+// ---- FF Powder Window ----
+Dimmer        WLED_FF_Powder_WindowGlobalBrightness         "Global brightness" {channel="wled:json:20500D4EFB90:globalBrightness"}
+String        WLED_FF_Powder_WindowPlaylists                "Playlists" {channel="wled:json:20500D4EFB90:playlists"}
+String        WLED_FF_Powder_WindowPresets                  "Presets" {channel="wled:json:20500D4EFB90:presets"}
+Number:Time   WLED_FF_Powder_WindowTransformTime            "Transform time" {unit="s", channel="wled:json:20500D4EFB90:transformTime"}
+String        WLED_FF_Powder_WindowLiveOverride             "Live override" {channel="wled:json:20500D4EFB90:liveOverride"}
+Switch        WLED_FF_Powder_WindowSleep                    "Sleep timer" {channel="wled:json:20500D4EFB90:sleep"}
+String        WLED_FF_Powder_WindowSleepMode                "Sleep mode" {channel="wled:json:20500D4EFB90:sleepMode"}
+Number:Time   WLED_FF_Powder_WindowSleepDuration            "Sleep duration" {unit="s", channel="wled:json:20500D4EFB90:sleepDuration"}
+Dimmer        WLED_FF_Powder_WindowSleepTargetBrightness    "Sleep target brightness" {channel="wled:json:20500D4EFB90:sleepTargetBrightness"}
+Switch        WLED_FF_Powder_WindowSyncSend                 "Sync send" {channel="wled:json:20500D4EFB90:syncSend"}
+Switch        WLED_FF_Powder_WindowSyncReceive              "Sync receive" {channel="wled:json:20500D4EFB90:syncReceive"}
+Color         WLED_FF_Powder_WindowMasterControls           "Master controls" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:masterControls"}
+Dimmer        WLED_FF_Powder_WindowSegmentBrightness        "Segment brightness" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:segmentBrightness"}
+Color         WLED_FF_Powder_WindowPrimaryColor             "Primary color" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:primaryColor"}
+Color         WLED_FF_Powder_WindowSecondaryColor           "Secondary color" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:secondaryColor"}
+Color         WLED_FF_Powder_WindowTertiaryColor            "Tertiary color" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:tertiaryColor"}
+String        WLED_FF_Powder_WindowPalettes                 "Palettes" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:palettes"}
+String        WLED_FF_Powder_WindowFx                       "Effect" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:fx"}
+Dimmer        WLED_FF_Powder_WindowSpeed                    "Fx speed" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:speed"}
+Dimmer        WLED_FF_Powder_WindowIntensity                "Fx intensity" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:intensity"}
+Switch        WLED_FF_Powder_WindowMirror                   "Mirror effect" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:mirror"}
+Switch        WLED_FF_Powder_WindowReverse                  "Reverse direction" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:reverse"}
+Number        WLED_FF_Powder_WindowGrouping                 "Grouping" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:grouping"}
+Number        WLED_FF_Powder_WindowSpacing                  "Spacing" {channel="wled:segment:20500D4EFB90:20500D4EFB90-0:spacing"}
+Number:Dimensionless WLED_FF_Powder_WindowWifiSignal          "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4EFB90:wifiSignal"}
+Number:ElectricCurrent WLED_FF_Powder_WindowCurrent             "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4EFB90:estimatedCurrent"}
+Number:ElectricCurrent WLED_FF_Powder_WindowMaxCurrent          "Peak current [%.2f A]" {unit="A"}
+String        WLED_FF_Powder_WindowStatus                   "FF Powder Window" (gWLEDStatus)
+
+// ---- Outdoor Mailbox ----
+Dimmer        WLED_Outdoor_MailboxGlobalBrightness          "Global brightness" {channel="wled:json:E08CFE64FA48:globalBrightness"}
+String        WLED_Outdoor_MailboxPlaylists                 "Playlists" {channel="wled:json:E08CFE64FA48:playlists"}
+String        WLED_Outdoor_MailboxPresets                   "Presets" {channel="wled:json:E08CFE64FA48:presets"}
+Number:Time   WLED_Outdoor_MailboxTransformTime             "Transform time" {unit="s", channel="wled:json:E08CFE64FA48:transformTime"}
+String        WLED_Outdoor_MailboxLiveOverride              "Live override" {channel="wled:json:E08CFE64FA48:liveOverride"}
+Switch        WLED_Outdoor_MailboxSleep                     "Sleep timer" {channel="wled:json:E08CFE64FA48:sleep"}
+String        WLED_Outdoor_MailboxSleepMode                 "Sleep mode" {channel="wled:json:E08CFE64FA48:sleepMode"}
+Number:Time   WLED_Outdoor_MailboxSleepDuration             "Sleep duration" {unit="s", channel="wled:json:E08CFE64FA48:sleepDuration"}
+Dimmer        WLED_Outdoor_MailboxSleepTargetBrightness     "Sleep target brightness" {channel="wled:json:E08CFE64FA48:sleepTargetBrightness"}
+Switch        WLED_Outdoor_MailboxSyncSend                  "Sync send" {channel="wled:json:E08CFE64FA48:syncSend"}
+Switch        WLED_Outdoor_MailboxSyncReceive               "Sync receive" {channel="wled:json:E08CFE64FA48:syncReceive"}
+Color         WLED_Outdoor_MailboxMasterControls            "Master controls" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:masterControls"}
+Dimmer        WLED_Outdoor_MailboxSegmentBrightness         "Segment brightness" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:segmentBrightness"}
+Color         WLED_Outdoor_MailboxPrimaryColor              "Primary color" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:primaryColor"}
+Color         WLED_Outdoor_MailboxSecondaryColor            "Secondary color" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:secondaryColor"}
+Color         WLED_Outdoor_MailboxTertiaryColor             "Tertiary color" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:tertiaryColor"}
+String        WLED_Outdoor_MailboxPalettes                  "Palettes" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:palettes"}
+String        WLED_Outdoor_MailboxFx                        "Effect" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:fx"}
+Dimmer        WLED_Outdoor_MailboxSpeed                     "Fx speed" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:speed"}
+Dimmer        WLED_Outdoor_MailboxIntensity                 "Fx intensity" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:intensity"}
+Switch        WLED_Outdoor_MailboxMirror                    "Mirror effect" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:mirror"}
+Switch        WLED_Outdoor_MailboxReverse                   "Reverse direction" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:reverse"}
+Number        WLED_Outdoor_MailboxGrouping                  "Grouping" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:grouping"}
+Number        WLED_Outdoor_MailboxSpacing                   "Spacing" {channel="wled:segment:E08CFE64FA48:E08CFE64FA48-0:spacing"}
+Number:Dimensionless WLED_Outdoor_MailboxWifiSignal           "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:E08CFE64FA48:wifiSignal"}
+Number:ElectricCurrent WLED_Outdoor_MailboxCurrent              "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:E08CFE64FA48:estimatedCurrent"}
+Number:ElectricCurrent WLED_Outdoor_MailboxMaxCurrent           "Peak current [%.2f A]" {unit="A"}
+String        WLED_Outdoor_MailboxStatus                    "Outdoor Mailbox" (gWLEDStatus)
+
+// ---- Outdoor SpiralTree ----
+Dimmer        WLED_Outdoor_SpiralTreeGlobalBrightness       "Global brightness" {channel="wled:json:9451DC21EA88:globalBrightness"}
+String        WLED_Outdoor_SpiralTreePlaylists              "Playlists" {channel="wled:json:9451DC21EA88:playlists"}
+String        WLED_Outdoor_SpiralTreePresets                "Presets" {channel="wled:json:9451DC21EA88:presets"}
+Number:Time   WLED_Outdoor_SpiralTreeTransformTime          "Transform time" {unit="s", channel="wled:json:9451DC21EA88:transformTime"}
+String        WLED_Outdoor_SpiralTreeLiveOverride           "Live override" {channel="wled:json:9451DC21EA88:liveOverride"}
+Switch        WLED_Outdoor_SpiralTreeSleep                  "Sleep timer" {channel="wled:json:9451DC21EA88:sleep"}
+String        WLED_Outdoor_SpiralTreeSleepMode              "Sleep mode" {channel="wled:json:9451DC21EA88:sleepMode"}
+Number:Time   WLED_Outdoor_SpiralTreeSleepDuration          "Sleep duration" {unit="s", channel="wled:json:9451DC21EA88:sleepDuration"}
+Dimmer        WLED_Outdoor_SpiralTreeSleepTargetBrightness  "Sleep target brightness" {channel="wled:json:9451DC21EA88:sleepTargetBrightness"}
+Switch        WLED_Outdoor_SpiralTreeSyncSend               "Sync send" {channel="wled:json:9451DC21EA88:syncSend"}
+Switch        WLED_Outdoor_SpiralTreeSyncReceive            "Sync receive" {channel="wled:json:9451DC21EA88:syncReceive"}
+Color         WLED_Outdoor_SpiralTreeMasterControls         "Master controls" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:masterControls"}
+Dimmer        WLED_Outdoor_SpiralTreeSegmentBrightness      "Segment brightness" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:segmentBrightness"}
+Color         WLED_Outdoor_SpiralTreePrimaryColor           "Primary color" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:primaryColor"}
+Color         WLED_Outdoor_SpiralTreeSecondaryColor         "Secondary color" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:secondaryColor"}
+Color         WLED_Outdoor_SpiralTreeTertiaryColor          "Tertiary color" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:tertiaryColor"}
+String        WLED_Outdoor_SpiralTreePalettes               "Palettes" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:palettes"}
+String        WLED_Outdoor_SpiralTreeFx                     "Effect" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:fx"}
+Dimmer        WLED_Outdoor_SpiralTreeSpeed                  "Fx speed" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:speed"}
+Dimmer        WLED_Outdoor_SpiralTreeIntensity              "Fx intensity" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:intensity"}
+Switch        WLED_Outdoor_SpiralTreeMirror                 "Mirror effect" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:mirror"}
+Switch        WLED_Outdoor_SpiralTreeReverse                "Reverse direction" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:reverse"}
+Number        WLED_Outdoor_SpiralTreeGrouping               "Grouping" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:grouping"}
+Number        WLED_Outdoor_SpiralTreeSpacing                "Spacing" {channel="wled:segment:9451DC21EA88:9451DC21EA88-0:spacing"}
+Number:Dimensionless WLED_Outdoor_SpiralTreeWifiSignal        "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:9451DC21EA88:wifiSignal"}
+Number:ElectricCurrent WLED_Outdoor_SpiralTreeCurrent           "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:9451DC21EA88:estimatedCurrent"}
+Number:ElectricCurrent WLED_Outdoor_SpiralTreeMaxCurrent        "Peak current [%.2f A]" {unit="A"}
+String        WLED_Outdoor_SpiralTreeStatus                 "Outdoor SpiralTree" (gWLEDStatus)
+
+// ---- SF Child Window ----
+Dimmer        WLED_SF_Child_WindowGlobalBrightness          "Global brightness" {channel="wled:json:20500D4F08A0:globalBrightness"}
+String        WLED_SF_Child_WindowPlaylists                 "Playlists" {channel="wled:json:20500D4F08A0:playlists"}
+String        WLED_SF_Child_WindowPresets                   "Presets" {channel="wled:json:20500D4F08A0:presets"}
+Number:Time   WLED_SF_Child_WindowTransformTime             "Transform time" {unit="s", channel="wled:json:20500D4F08A0:transformTime"}
+String        WLED_SF_Child_WindowLiveOverride              "Live override" {channel="wled:json:20500D4F08A0:liveOverride"}
+Switch        WLED_SF_Child_WindowSleep                     "Sleep timer" {channel="wled:json:20500D4F08A0:sleep"}
+String        WLED_SF_Child_WindowSleepMode                 "Sleep mode" {channel="wled:json:20500D4F08A0:sleepMode"}
+Number:Time   WLED_SF_Child_WindowSleepDuration             "Sleep duration" {unit="s", channel="wled:json:20500D4F08A0:sleepDuration"}
+Dimmer        WLED_SF_Child_WindowSleepTargetBrightness     "Sleep target brightness" {channel="wled:json:20500D4F08A0:sleepTargetBrightness"}
+Switch        WLED_SF_Child_WindowSyncSend                  "Sync send" {channel="wled:json:20500D4F08A0:syncSend"}
+Switch        WLED_SF_Child_WindowSyncReceive               "Sync receive" {channel="wled:json:20500D4F08A0:syncReceive"}
+Color         WLED_SF_Child_WindowMasterControls            "Master controls" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:masterControls"}
+Dimmer        WLED_SF_Child_WindowSegmentBrightness         "Segment brightness" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:segmentBrightness"}
+Color         WLED_SF_Child_WindowPrimaryColor              "Primary color" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:primaryColor"}
+Color         WLED_SF_Child_WindowSecondaryColor            "Secondary color" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:secondaryColor"}
+Color         WLED_SF_Child_WindowTertiaryColor             "Tertiary color" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:tertiaryColor"}
+String        WLED_SF_Child_WindowPalettes                  "Palettes" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:palettes"}
+String        WLED_SF_Child_WindowFx                        "Effect" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:fx"}
+Dimmer        WLED_SF_Child_WindowSpeed                     "Fx speed" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:speed"}
+Dimmer        WLED_SF_Child_WindowIntensity                 "Fx intensity" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:intensity"}
+Switch        WLED_SF_Child_WindowMirror                    "Mirror effect" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:mirror"}
+Switch        WLED_SF_Child_WindowReverse                   "Reverse direction" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:reverse"}
+Number        WLED_SF_Child_WindowGrouping                  "Grouping" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:grouping"}
+Number        WLED_SF_Child_WindowSpacing                   "Spacing" {channel="wled:segment:20500D4F08A0:20500D4F08A0-0:spacing"}
+Number:Dimensionless WLED_SF_Child_WindowWifiSignal           "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4F08A0:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Child_WindowCurrent              "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4F08A0:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Child_WindowMaxCurrent           "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Child_WindowStatus                    "SF Child Window" (gWLEDStatus)
+
+// ---- SF Ensuite ----
+Dimmer        WLED_SF_EnsuiteGlobalBrightness               "Global brightness" {channel="wled:json:20500D4E24C4:globalBrightness"}
+String        WLED_SF_EnsuitePlaylists                      "Playlists" {channel="wled:json:20500D4E24C4:playlists"}
+String        WLED_SF_EnsuitePresets                        "Presets" {channel="wled:json:20500D4E24C4:presets"}
+Number:Time   WLED_SF_EnsuiteTransformTime                  "Transform time" {unit="s", channel="wled:json:20500D4E24C4:transformTime"}
+String        WLED_SF_EnsuiteLiveOverride                   "Live override" {channel="wled:json:20500D4E24C4:liveOverride"}
+Switch        WLED_SF_EnsuiteSleep                          "Sleep timer" {channel="wled:json:20500D4E24C4:sleep"}
+String        WLED_SF_EnsuiteSleepMode                      "Sleep mode" {channel="wled:json:20500D4E24C4:sleepMode"}
+Number:Time   WLED_SF_EnsuiteSleepDuration                  "Sleep duration" {unit="s", channel="wled:json:20500D4E24C4:sleepDuration"}
+Dimmer        WLED_SF_EnsuiteSleepTargetBrightness          "Sleep target brightness" {channel="wled:json:20500D4E24C4:sleepTargetBrightness"}
+Switch        WLED_SF_EnsuiteSyncSend                       "Sync send" {channel="wled:json:20500D4E24C4:syncSend"}
+Switch        WLED_SF_EnsuiteSyncReceive                    "Sync receive" {channel="wled:json:20500D4E24C4:syncReceive"}
+Color         WLED_SF_EnsuiteMasterControls                 "Master controls" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:masterControls"}
+Dimmer        WLED_SF_EnsuiteSegmentBrightness              "Segment brightness" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:segmentBrightness"}
+Color         WLED_SF_EnsuitePrimaryColor                   "Primary color" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:primaryColor"}
+Color         WLED_SF_EnsuiteSecondaryColor                 "Secondary color" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:secondaryColor"}
+Color         WLED_SF_EnsuiteTertiaryColor                  "Tertiary color" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:tertiaryColor"}
+String        WLED_SF_EnsuitePalettes                       "Palettes" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:palettes"}
+String        WLED_SF_EnsuiteFx                             "Effect" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:fx"}
+Dimmer        WLED_SF_EnsuiteSpeed                          "Fx speed" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:speed"}
+Dimmer        WLED_SF_EnsuiteIntensity                      "Fx intensity" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:intensity"}
+Switch        WLED_SF_EnsuiteMirror                         "Mirror effect" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:mirror"}
+Switch        WLED_SF_EnsuiteReverse                        "Reverse direction" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:reverse"}
+Number        WLED_SF_EnsuiteGrouping                       "Grouping" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:grouping"}
+Number        WLED_SF_EnsuiteSpacing                        "Spacing" {channel="wled:segment:20500D4E24C4:20500D4E24C4-0:spacing"}
+Number:Dimensionless WLED_SF_EnsuiteWifiSignal                "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4E24C4:wifiSignal"}
+Number:ElectricCurrent WLED_SF_EnsuiteCurrent                   "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4E24C4:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_EnsuiteMaxCurrent                "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_EnsuiteStatus                         "SF Ensuite" (gWLEDStatus)
+
+// ---- SF Foyer Window ----
+Dimmer        WLED_SF_Foyer_WindowGlobalBrightness          "Global brightness" {channel="wled:json:20500D4EF858:globalBrightness"}
+String        WLED_SF_Foyer_WindowPlaylists                 "Playlists" {channel="wled:json:20500D4EF858:playlists"}
+String        WLED_SF_Foyer_WindowPresets                   "Presets" {channel="wled:json:20500D4EF858:presets"}
+Number:Time   WLED_SF_Foyer_WindowTransformTime             "Transform time" {unit="s", channel="wled:json:20500D4EF858:transformTime"}
+String        WLED_SF_Foyer_WindowLiveOverride              "Live override" {channel="wled:json:20500D4EF858:liveOverride"}
+Switch        WLED_SF_Foyer_WindowSleep                     "Sleep timer" {channel="wled:json:20500D4EF858:sleep"}
+String        WLED_SF_Foyer_WindowSleepMode                 "Sleep mode" {channel="wled:json:20500D4EF858:sleepMode"}
+Number:Time   WLED_SF_Foyer_WindowSleepDuration             "Sleep duration" {unit="s", channel="wled:json:20500D4EF858:sleepDuration"}
+Dimmer        WLED_SF_Foyer_WindowSleepTargetBrightness     "Sleep target brightness" {channel="wled:json:20500D4EF858:sleepTargetBrightness"}
+Switch        WLED_SF_Foyer_WindowSyncSend                  "Sync send" {channel="wled:json:20500D4EF858:syncSend"}
+Switch        WLED_SF_Foyer_WindowSyncReceive               "Sync receive" {channel="wled:json:20500D4EF858:syncReceive"}
+Color         WLED_SF_Foyer_WindowMasterControls            "Master controls" {channel="wled:segment:20500D4EF858:20500D4EF858-0:masterControls"}
+Dimmer        WLED_SF_Foyer_WindowSegmentBrightness         "Segment brightness" {channel="wled:segment:20500D4EF858:20500D4EF858-0:segmentBrightness"}
+Color         WLED_SF_Foyer_WindowPrimaryColor              "Primary color" {channel="wled:segment:20500D4EF858:20500D4EF858-0:primaryColor"}
+Color         WLED_SF_Foyer_WindowSecondaryColor            "Secondary color" {channel="wled:segment:20500D4EF858:20500D4EF858-0:secondaryColor"}
+Color         WLED_SF_Foyer_WindowTertiaryColor             "Tertiary color" {channel="wled:segment:20500D4EF858:20500D4EF858-0:tertiaryColor"}
+String        WLED_SF_Foyer_WindowPalettes                  "Palettes" {channel="wled:segment:20500D4EF858:20500D4EF858-0:palettes"}
+String        WLED_SF_Foyer_WindowFx                        "Effect" {channel="wled:segment:20500D4EF858:20500D4EF858-0:fx"}
+Dimmer        WLED_SF_Foyer_WindowSpeed                     "Fx speed" {channel="wled:segment:20500D4EF858:20500D4EF858-0:speed"}
+Dimmer        WLED_SF_Foyer_WindowIntensity                 "Fx intensity" {channel="wled:segment:20500D4EF858:20500D4EF858-0:intensity"}
+Switch        WLED_SF_Foyer_WindowMirror                    "Mirror effect" {channel="wled:segment:20500D4EF858:20500D4EF858-0:mirror"}
+Switch        WLED_SF_Foyer_WindowReverse                   "Reverse direction" {channel="wled:segment:20500D4EF858:20500D4EF858-0:reverse"}
+Number        WLED_SF_Foyer_WindowGrouping                  "Grouping" {channel="wled:segment:20500D4EF858:20500D4EF858-0:grouping"}
+Number        WLED_SF_Foyer_WindowSpacing                   "Spacing" {channel="wled:segment:20500D4EF858:20500D4EF858-0:spacing"}
+Number:Dimensionless WLED_SF_Foyer_WindowWifiSignal           "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4EF858:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Foyer_WindowCurrent              "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4EF858:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Foyer_WindowMaxCurrent           "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Foyer_WindowStatus                    "SF Foyer Window" (gWLEDStatus)
+
+// ---- SF Guest S ----
+Dimmer        WLED_SF_Guest_SGlobalBrightness               "Global brightness" {channel="wled:json:20500D4DA45C:globalBrightness"}
+String        WLED_SF_Guest_SPlaylists                      "Playlists" {channel="wled:json:20500D4DA45C:playlists"}
+String        WLED_SF_Guest_SPresets                        "Presets" {channel="wled:json:20500D4DA45C:presets"}
+Number:Time   WLED_SF_Guest_STransformTime                  "Transform time" {unit="s", channel="wled:json:20500D4DA45C:transformTime"}
+String        WLED_SF_Guest_SLiveOverride                   "Live override" {channel="wled:json:20500D4DA45C:liveOverride"}
+Switch        WLED_SF_Guest_SSleep                          "Sleep timer" {channel="wled:json:20500D4DA45C:sleep"}
+String        WLED_SF_Guest_SSleepMode                      "Sleep mode" {channel="wled:json:20500D4DA45C:sleepMode"}
+Number:Time   WLED_SF_Guest_SSleepDuration                  "Sleep duration" {unit="s", channel="wled:json:20500D4DA45C:sleepDuration"}
+Dimmer        WLED_SF_Guest_SSleepTargetBrightness          "Sleep target brightness" {channel="wled:json:20500D4DA45C:sleepTargetBrightness"}
+Switch        WLED_SF_Guest_SSyncSend                       "Sync send" {channel="wled:json:20500D4DA45C:syncSend"}
+Switch        WLED_SF_Guest_SSyncReceive                    "Sync receive" {channel="wled:json:20500D4DA45C:syncReceive"}
+Color         WLED_SF_Guest_SMasterControls                 "Master controls" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:masterControls"}
+Dimmer        WLED_SF_Guest_SSegmentBrightness              "Segment brightness" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:segmentBrightness"}
+Color         WLED_SF_Guest_SPrimaryColor                   "Primary color" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:primaryColor"}
+Color         WLED_SF_Guest_SSecondaryColor                 "Secondary color" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:secondaryColor"}
+Color         WLED_SF_Guest_STertiaryColor                  "Tertiary color" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:tertiaryColor"}
+String        WLED_SF_Guest_SPalettes                       "Palettes" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:palettes"}
+String        WLED_SF_Guest_SFx                             "Effect" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:fx"}
+Dimmer        WLED_SF_Guest_SSpeed                          "Fx speed" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:speed"}
+Dimmer        WLED_SF_Guest_SIntensity                      "Fx intensity" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:intensity"}
+Switch        WLED_SF_Guest_SMirror                         "Mirror effect" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:mirror"}
+Switch        WLED_SF_Guest_SReverse                        "Reverse direction" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:reverse"}
+Number        WLED_SF_Guest_SGrouping                       "Grouping" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:grouping"}
+Number        WLED_SF_Guest_SSpacing                        "Spacing" {channel="wled:segment:20500D4DA45C:20500D4DA45C-0:spacing"}
+Number:Dimensionless WLED_SF_Guest_SWifiSignal                "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4DA45C:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Guest_SCurrent                   "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4DA45C:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Guest_SMaxCurrent                "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Guest_SStatus                         "SF Guest S" (gWLEDStatus)
+
+// ---- SF Guest W ----
+Dimmer        WLED_SF_Guest_WGlobalBrightness               "Global brightness" {channel="wled:json:C8F09E9C8334:globalBrightness"}
+String        WLED_SF_Guest_WPlaylists                      "Playlists" {channel="wled:json:C8F09E9C8334:playlists"}
+String        WLED_SF_Guest_WPresets                        "Presets" {channel="wled:json:C8F09E9C8334:presets"}
+Number:Time   WLED_SF_Guest_WTransformTime                  "Transform time" {unit="s", channel="wled:json:C8F09E9C8334:transformTime"}
+String        WLED_SF_Guest_WLiveOverride                   "Live override" {channel="wled:json:C8F09E9C8334:liveOverride"}
+Switch        WLED_SF_Guest_WSleep                          "Sleep timer" {channel="wled:json:C8F09E9C8334:sleep"}
+String        WLED_SF_Guest_WSleepMode                      "Sleep mode" {channel="wled:json:C8F09E9C8334:sleepMode"}
+Number:Time   WLED_SF_Guest_WSleepDuration                  "Sleep duration" {unit="s", channel="wled:json:C8F09E9C8334:sleepDuration"}
+Dimmer        WLED_SF_Guest_WSleepTargetBrightness          "Sleep target brightness" {channel="wled:json:C8F09E9C8334:sleepTargetBrightness"}
+Switch        WLED_SF_Guest_WSyncSend                       "Sync send" {channel="wled:json:C8F09E9C8334:syncSend"}
+Switch        WLED_SF_Guest_WSyncReceive                    "Sync receive" {channel="wled:json:C8F09E9C8334:syncReceive"}
+Color         WLED_SF_Guest_WMasterControls                 "Master controls" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:masterControls"}
+Dimmer        WLED_SF_Guest_WSegmentBrightness              "Segment brightness" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:segmentBrightness"}
+Color         WLED_SF_Guest_WPrimaryColor                   "Primary color" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:primaryColor"}
+Color         WLED_SF_Guest_WSecondaryColor                 "Secondary color" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:secondaryColor"}
+Color         WLED_SF_Guest_WTertiaryColor                  "Tertiary color" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:tertiaryColor"}
+String        WLED_SF_Guest_WPalettes                       "Palettes" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:palettes"}
+String        WLED_SF_Guest_WFx                             "Effect" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:fx"}
+Dimmer        WLED_SF_Guest_WSpeed                          "Fx speed" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:speed"}
+Dimmer        WLED_SF_Guest_WIntensity                      "Fx intensity" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:intensity"}
+Switch        WLED_SF_Guest_WMirror                         "Mirror effect" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:mirror"}
+Switch        WLED_SF_Guest_WReverse                        "Reverse direction" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:reverse"}
+Number        WLED_SF_Guest_WGrouping                       "Grouping" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:grouping"}
+Number        WLED_SF_Guest_WSpacing                        "Spacing" {channel="wled:segment:C8F09E9C8334:C8F09E9C8334-0:spacing"}
+Number:Dimensionless WLED_SF_Guest_WWifiSignal                "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:C8F09E9C8334:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Guest_WCurrent                   "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:C8F09E9C8334:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Guest_WMaxCurrent                "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Guest_WStatus                         "SF Guest W" (gWLEDStatus)
+
+// ---- SF GuestBath ----
+Dimmer        WLED_SF_GuestBathGlobalBrightness             "Global brightness" {channel="wled:json:209BA988E3C0:globalBrightness"}
+String        WLED_SF_GuestBathPlaylists                    "Playlists" {channel="wled:json:209BA988E3C0:playlists"}
+String        WLED_SF_GuestBathPresets                      "Presets" {channel="wled:json:209BA988E3C0:presets"}
+Number:Time   WLED_SF_GuestBathTransformTime                "Transform time" {unit="s", channel="wled:json:209BA988E3C0:transformTime"}
+String        WLED_SF_GuestBathLiveOverride                 "Live override" {channel="wled:json:209BA988E3C0:liveOverride"}
+Switch        WLED_SF_GuestBathSleep                        "Sleep timer" {channel="wled:json:209BA988E3C0:sleep"}
+String        WLED_SF_GuestBathSleepMode                    "Sleep mode" {channel="wled:json:209BA988E3C0:sleepMode"}
+Number:Time   WLED_SF_GuestBathSleepDuration                "Sleep duration" {unit="s", channel="wled:json:209BA988E3C0:sleepDuration"}
+Dimmer        WLED_SF_GuestBathSleepTargetBrightness        "Sleep target brightness" {channel="wled:json:209BA988E3C0:sleepTargetBrightness"}
+Switch        WLED_SF_GuestBathSyncSend                     "Sync send" {channel="wled:json:209BA988E3C0:syncSend"}
+Switch        WLED_SF_GuestBathSyncReceive                  "Sync receive" {channel="wled:json:209BA988E3C0:syncReceive"}
+Color         WLED_SF_GuestBathMasterControls               "Master controls" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:masterControls"}
+Dimmer        WLED_SF_GuestBathSegmentBrightness            "Segment brightness" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:segmentBrightness"}
+Color         WLED_SF_GuestBathPrimaryColor                 "Primary color" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:primaryColor"}
+Color         WLED_SF_GuestBathSecondaryColor               "Secondary color" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:secondaryColor"}
+Color         WLED_SF_GuestBathTertiaryColor                "Tertiary color" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:tertiaryColor"}
+String        WLED_SF_GuestBathPalettes                     "Palettes" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:palettes"}
+String        WLED_SF_GuestBathFx                           "Effect" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:fx"}
+Dimmer        WLED_SF_GuestBathSpeed                        "Fx speed" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:speed"}
+Dimmer        WLED_SF_GuestBathIntensity                    "Fx intensity" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:intensity"}
+Switch        WLED_SF_GuestBathMirror                       "Mirror effect" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:mirror"}
+Switch        WLED_SF_GuestBathReverse                      "Reverse direction" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:reverse"}
+Number        WLED_SF_GuestBathGrouping                     "Grouping" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:grouping"}
+Number        WLED_SF_GuestBathSpacing                      "Spacing" {channel="wled:segment:209BA988E3C0:209BA988E3C0-0:spacing"}
+Number:Dimensionless WLED_SF_GuestBathWifiSignal              "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:209BA988E3C0:wifiSignal"}
+Number:ElectricCurrent WLED_SF_GuestBathCurrent                 "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:209BA988E3C0:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_GuestBathMaxCurrent              "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_GuestBathStatus                       "SF GuestBath" (gWLEDStatus)
+
+// ---- SF Master E ----
+Dimmer        WLED_SF_Master_EGlobalBrightness              "Global brightness" {channel="wled:json:345F45E75824:globalBrightness"}
+String        WLED_SF_Master_EPlaylists                     "Playlists" {channel="wled:json:345F45E75824:playlists"}
+String        WLED_SF_Master_EPresets                       "Presets" {channel="wled:json:345F45E75824:presets"}
+Number:Time   WLED_SF_Master_ETransformTime                 "Transform time" {unit="s", channel="wled:json:345F45E75824:transformTime"}
+String        WLED_SF_Master_ELiveOverride                  "Live override" {channel="wled:json:345F45E75824:liveOverride"}
+Switch        WLED_SF_Master_ESleep                         "Sleep timer" {channel="wled:json:345F45E75824:sleep"}
+String        WLED_SF_Master_ESleepMode                     "Sleep mode" {channel="wled:json:345F45E75824:sleepMode"}
+Number:Time   WLED_SF_Master_ESleepDuration                 "Sleep duration" {unit="s", channel="wled:json:345F45E75824:sleepDuration"}
+Dimmer        WLED_SF_Master_ESleepTargetBrightness         "Sleep target brightness" {channel="wled:json:345F45E75824:sleepTargetBrightness"}
+Switch        WLED_SF_Master_ESyncSend                      "Sync send" {channel="wled:json:345F45E75824:syncSend"}
+Switch        WLED_SF_Master_ESyncReceive                   "Sync receive" {channel="wled:json:345F45E75824:syncReceive"}
+Color         WLED_SF_Master_EMasterControls                "Master controls" {channel="wled:segment:345F45E75824:345F45E75824-0:masterControls"}
+Dimmer        WLED_SF_Master_ESegmentBrightness             "Segment brightness" {channel="wled:segment:345F45E75824:345F45E75824-0:segmentBrightness"}
+Color         WLED_SF_Master_EPrimaryColor                  "Primary color" {channel="wled:segment:345F45E75824:345F45E75824-0:primaryColor"}
+Color         WLED_SF_Master_ESecondaryColor                "Secondary color" {channel="wled:segment:345F45E75824:345F45E75824-0:secondaryColor"}
+Color         WLED_SF_Master_ETertiaryColor                 "Tertiary color" {channel="wled:segment:345F45E75824:345F45E75824-0:tertiaryColor"}
+String        WLED_SF_Master_EPalettes                      "Palettes" {channel="wled:segment:345F45E75824:345F45E75824-0:palettes"}
+String        WLED_SF_Master_EFx                            "Effect" {channel="wled:segment:345F45E75824:345F45E75824-0:fx"}
+Dimmer        WLED_SF_Master_ESpeed                         "Fx speed" {channel="wled:segment:345F45E75824:345F45E75824-0:speed"}
+Dimmer        WLED_SF_Master_EIntensity                     "Fx intensity" {channel="wled:segment:345F45E75824:345F45E75824-0:intensity"}
+Switch        WLED_SF_Master_EMirror                        "Mirror effect" {channel="wled:segment:345F45E75824:345F45E75824-0:mirror"}
+Switch        WLED_SF_Master_EReverse                       "Reverse direction" {channel="wled:segment:345F45E75824:345F45E75824-0:reverse"}
+Number        WLED_SF_Master_EGrouping                      "Grouping" {channel="wled:segment:345F45E75824:345F45E75824-0:grouping"}
+Number        WLED_SF_Master_ESpacing                       "Spacing" {channel="wled:segment:345F45E75824:345F45E75824-0:spacing"}
+Number:Dimensionless WLED_SF_Master_EWifiSignal               "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:345F45E75824:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Master_ECurrent                  "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:345F45E75824:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Master_EMaxCurrent               "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Master_EStatus                        "SF Master E" (gWLEDStatus)
+
+// ---- SF Master S1 ----
+Dimmer        WLED_SF_Master_S1GlobalBrightness             "Global brightness" {channel="wled:json:345F45E73228:globalBrightness"}
+String        WLED_SF_Master_S1Playlists                    "Playlists" {channel="wled:json:345F45E73228:playlists"}
+String        WLED_SF_Master_S1Presets                      "Presets" {channel="wled:json:345F45E73228:presets"}
+Number:Time   WLED_SF_Master_S1TransformTime                "Transform time" {unit="s", channel="wled:json:345F45E73228:transformTime"}
+String        WLED_SF_Master_S1LiveOverride                 "Live override" {channel="wled:json:345F45E73228:liveOverride"}
+Switch        WLED_SF_Master_S1Sleep                        "Sleep timer" {channel="wled:json:345F45E73228:sleep"}
+String        WLED_SF_Master_S1SleepMode                    "Sleep mode" {channel="wled:json:345F45E73228:sleepMode"}
+Number:Time   WLED_SF_Master_S1SleepDuration                "Sleep duration" {unit="s", channel="wled:json:345F45E73228:sleepDuration"}
+Dimmer        WLED_SF_Master_S1SleepTargetBrightness        "Sleep target brightness" {channel="wled:json:345F45E73228:sleepTargetBrightness"}
+Switch        WLED_SF_Master_S1SyncSend                     "Sync send" {channel="wled:json:345F45E73228:syncSend"}
+Switch        WLED_SF_Master_S1SyncReceive                  "Sync receive" {channel="wled:json:345F45E73228:syncReceive"}
+Color         WLED_SF_Master_S1MasterControls               "Master controls" {channel="wled:segment:345F45E73228:345F45E73228-0:masterControls"}
+Dimmer        WLED_SF_Master_S1SegmentBrightness            "Segment brightness" {channel="wled:segment:345F45E73228:345F45E73228-0:segmentBrightness"}
+Color         WLED_SF_Master_S1PrimaryColor                 "Primary color" {channel="wled:segment:345F45E73228:345F45E73228-0:primaryColor"}
+Color         WLED_SF_Master_S1SecondaryColor               "Secondary color" {channel="wled:segment:345F45E73228:345F45E73228-0:secondaryColor"}
+Color         WLED_SF_Master_S1TertiaryColor                "Tertiary color" {channel="wled:segment:345F45E73228:345F45E73228-0:tertiaryColor"}
+String        WLED_SF_Master_S1Palettes                     "Palettes" {channel="wled:segment:345F45E73228:345F45E73228-0:palettes"}
+String        WLED_SF_Master_S1Fx                           "Effect" {channel="wled:segment:345F45E73228:345F45E73228-0:fx"}
+Dimmer        WLED_SF_Master_S1Speed                        "Fx speed" {channel="wled:segment:345F45E73228:345F45E73228-0:speed"}
+Dimmer        WLED_SF_Master_S1Intensity                    "Fx intensity" {channel="wled:segment:345F45E73228:345F45E73228-0:intensity"}
+Switch        WLED_SF_Master_S1Mirror                       "Mirror effect" {channel="wled:segment:345F45E73228:345F45E73228-0:mirror"}
+Switch        WLED_SF_Master_S1Reverse                      "Reverse direction" {channel="wled:segment:345F45E73228:345F45E73228-0:reverse"}
+Number        WLED_SF_Master_S1Grouping                     "Grouping" {channel="wled:segment:345F45E73228:345F45E73228-0:grouping"}
+Number        WLED_SF_Master_S1Spacing                      "Spacing" {channel="wled:segment:345F45E73228:345F45E73228-0:spacing"}
+Number:Dimensionless WLED_SF_Master_S1WifiSignal              "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:345F45E73228:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Master_S1Current                 "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:345F45E73228:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Master_S1MaxCurrent              "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Master_S1Status                       "SF Master S1" (gWLEDStatus)
+
+// ---- SF Master S2 ----
+Dimmer        WLED_SF_Master_S2GlobalBrightness             "Global brightness" {channel="wled:json:209BA9889CE8:globalBrightness"}
+String        WLED_SF_Master_S2Playlists                    "Playlists" {channel="wled:json:209BA9889CE8:playlists"}
+String        WLED_SF_Master_S2Presets                      "Presets" {channel="wled:json:209BA9889CE8:presets"}
+Number:Time   WLED_SF_Master_S2TransformTime                "Transform time" {unit="s", channel="wled:json:209BA9889CE8:transformTime"}
+String        WLED_SF_Master_S2LiveOverride                 "Live override" {channel="wled:json:209BA9889CE8:liveOverride"}
+Switch        WLED_SF_Master_S2Sleep                        "Sleep timer" {channel="wled:json:209BA9889CE8:sleep"}
+String        WLED_SF_Master_S2SleepMode                    "Sleep mode" {channel="wled:json:209BA9889CE8:sleepMode"}
+Number:Time   WLED_SF_Master_S2SleepDuration                "Sleep duration" {unit="s", channel="wled:json:209BA9889CE8:sleepDuration"}
+Dimmer        WLED_SF_Master_S2SleepTargetBrightness        "Sleep target brightness" {channel="wled:json:209BA9889CE8:sleepTargetBrightness"}
+Switch        WLED_SF_Master_S2SyncSend                     "Sync send" {channel="wled:json:209BA9889CE8:syncSend"}
+Switch        WLED_SF_Master_S2SyncReceive                  "Sync receive" {channel="wled:json:209BA9889CE8:syncReceive"}
+Color         WLED_SF_Master_S2MasterControls               "Master controls" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:masterControls"}
+Dimmer        WLED_SF_Master_S2SegmentBrightness            "Segment brightness" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:segmentBrightness"}
+Color         WLED_SF_Master_S2PrimaryColor                 "Primary color" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:primaryColor"}
+Color         WLED_SF_Master_S2SecondaryColor               "Secondary color" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:secondaryColor"}
+Color         WLED_SF_Master_S2TertiaryColor                "Tertiary color" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:tertiaryColor"}
+String        WLED_SF_Master_S2Palettes                     "Palettes" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:palettes"}
+String        WLED_SF_Master_S2Fx                           "Effect" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:fx"}
+Dimmer        WLED_SF_Master_S2Speed                        "Fx speed" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:speed"}
+Dimmer        WLED_SF_Master_S2Intensity                    "Fx intensity" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:intensity"}
+Switch        WLED_SF_Master_S2Mirror                       "Mirror effect" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:mirror"}
+Switch        WLED_SF_Master_S2Reverse                      "Reverse direction" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:reverse"}
+Number        WLED_SF_Master_S2Grouping                     "Grouping" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:grouping"}
+Number        WLED_SF_Master_S2Spacing                      "Spacing" {channel="wled:segment:209BA9889CE8:209BA9889CE8-0:spacing"}
+Number:Dimensionless WLED_SF_Master_S2WifiSignal              "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:209BA9889CE8:wifiSignal"}
+Number:ElectricCurrent WLED_SF_Master_S2Current                 "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:209BA9889CE8:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_Master_S2MaxCurrent              "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_Master_S2Status                       "SF Master S2" (gWLEDStatus)
+
+// ---- SF Spare ----
+Dimmer        WLED_SF_SpareGlobalBrightness                 "Global brightness" {channel="wled:json:20500D4F16B4:globalBrightness"}
+String        WLED_SF_SparePlaylists                        "Playlists" {channel="wled:json:20500D4F16B4:playlists"}
+String        WLED_SF_SparePresets                          "Presets" {channel="wled:json:20500D4F16B4:presets"}
+Number:Time   WLED_SF_SpareTransformTime                    "Transform time" {unit="s", channel="wled:json:20500D4F16B4:transformTime"}
+String        WLED_SF_SpareLiveOverride                     "Live override" {channel="wled:json:20500D4F16B4:liveOverride"}
+Switch        WLED_SF_SpareSleep                            "Sleep timer" {channel="wled:json:20500D4F16B4:sleep"}
+String        WLED_SF_SpareSleepMode                        "Sleep mode" {channel="wled:json:20500D4F16B4:sleepMode"}
+Number:Time   WLED_SF_SpareSleepDuration                    "Sleep duration" {unit="s", channel="wled:json:20500D4F16B4:sleepDuration"}
+Dimmer        WLED_SF_SpareSleepTargetBrightness            "Sleep target brightness" {channel="wled:json:20500D4F16B4:sleepTargetBrightness"}
+Switch        WLED_SF_SpareSyncSend                         "Sync send" {channel="wled:json:20500D4F16B4:syncSend"}
+Switch        WLED_SF_SpareSyncReceive                      "Sync receive" {channel="wled:json:20500D4F16B4:syncReceive"}
+Color         WLED_SF_SpareMasterControls                   "Master controls" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:masterControls"}
+Dimmer        WLED_SF_SpareSegmentBrightness                "Segment brightness" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:segmentBrightness"}
+Color         WLED_SF_SparePrimaryColor                     "Primary color" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:primaryColor"}
+Color         WLED_SF_SpareSecondaryColor                   "Secondary color" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:secondaryColor"}
+Color         WLED_SF_SpareTertiaryColor                    "Tertiary color" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:tertiaryColor"}
+String        WLED_SF_SparePalettes                         "Palettes" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:palettes"}
+String        WLED_SF_SpareFx                               "Effect" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:fx"}
+Dimmer        WLED_SF_SpareSpeed                            "Fx speed" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:speed"}
+Dimmer        WLED_SF_SpareIntensity                        "Fx intensity" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:intensity"}
+Switch        WLED_SF_SpareMirror                           "Mirror effect" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:mirror"}
+Switch        WLED_SF_SpareReverse                          "Reverse direction" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:reverse"}
+Number        WLED_SF_SpareGrouping                         "Grouping" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:grouping"}
+Number        WLED_SF_SpareSpacing                          "Spacing" {channel="wled:segment:20500D4F16B4:20500D4F16B4-0:spacing"}
+Number:Dimensionless WLED_SF_SpareWifiSignal                  "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:20500D4F16B4:wifiSignal"}
+Number:ElectricCurrent WLED_SF_SpareCurrent                     "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:20500D4F16B4:estimatedCurrent"}
+Number:ElectricCurrent WLED_SF_SpareMaxCurrent                  "Peak current [%.2f A]" {unit="A"}
+String        WLED_SF_SpareStatus                           "SF Spare" (gWLEDStatus)
+
+// ---- 2DTree ----
+Dimmer        WLED_2DTreeGlobalBrightness                   "Global brightness" {channel="wled:json:A0B765257E40:globalBrightness"}
+String        WLED_2DTreePlaylists                          "Playlists" {channel="wled:json:A0B765257E40:playlists"}
+String        WLED_2DTreePresets                            "Presets" {channel="wled:json:A0B765257E40:presets"}
+Number:Time   WLED_2DTreeTransformTime                      "Transform time" {unit="s", channel="wled:json:A0B765257E40:transformTime"}
+String        WLED_2DTreeLiveOverride                       "Live override" {channel="wled:json:A0B765257E40:liveOverride"}
+Switch        WLED_2DTreeSleep                              "Sleep timer" {channel="wled:json:A0B765257E40:sleep"}
+String        WLED_2DTreeSleepMode                          "Sleep mode" {channel="wled:json:A0B765257E40:sleepMode"}
+Number:Time   WLED_2DTreeSleepDuration                      "Sleep duration" {unit="s", channel="wled:json:A0B765257E40:sleepDuration"}
+Dimmer        WLED_2DTreeSleepTargetBrightness              "Sleep target brightness" {channel="wled:json:A0B765257E40:sleepTargetBrightness"}
+Switch        WLED_2DTreeSyncSend                           "Sync send" {channel="wled:json:A0B765257E40:syncSend"}
+Switch        WLED_2DTreeSyncReceive                        "Sync receive" {channel="wled:json:A0B765257E40:syncReceive"}
+Color         WLED_2DTreeMasterControls                     "Master controls" {channel="wled:segment:A0B765257E40:A0B765257E40-0:masterControls"}
+Dimmer        WLED_2DTreeSegmentBrightness                  "Segment brightness" {channel="wled:segment:A0B765257E40:A0B765257E40-0:segmentBrightness"}
+Color         WLED_2DTreePrimaryColor                       "Primary color" {channel="wled:segment:A0B765257E40:A0B765257E40-0:primaryColor"}
+Color         WLED_2DTreeSecondaryColor                     "Secondary color" {channel="wled:segment:A0B765257E40:A0B765257E40-0:secondaryColor"}
+Color         WLED_2DTreeTertiaryColor                      "Tertiary color" {channel="wled:segment:A0B765257E40:A0B765257E40-0:tertiaryColor"}
+String        WLED_2DTreePalettes                           "Palettes" {channel="wled:segment:A0B765257E40:A0B765257E40-0:palettes"}
+String        WLED_2DTreeFx                                 "Effect" {channel="wled:segment:A0B765257E40:A0B765257E40-0:fx"}
+Dimmer        WLED_2DTreeSpeed                              "Fx speed" {channel="wled:segment:A0B765257E40:A0B765257E40-0:speed"}
+Dimmer        WLED_2DTreeIntensity                          "Fx intensity" {channel="wled:segment:A0B765257E40:A0B765257E40-0:intensity"}
+Switch        WLED_2DTreeMirror                             "Mirror effect" {channel="wled:segment:A0B765257E40:A0B765257E40-0:mirror"}
+Switch        WLED_2DTreeReverse                            "Reverse direction" {channel="wled:segment:A0B765257E40:A0B765257E40-0:reverse"}
+Number        WLED_2DTreeGrouping                           "Grouping" {channel="wled:segment:A0B765257E40:A0B765257E40-0:grouping"}
+Number        WLED_2DTreeSpacing                            "Spacing" {channel="wled:segment:A0B765257E40:A0B765257E40-0:spacing"}
+Number:Dimensionless WLED_2DTreeWifiSignal                    "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:A0B765257E40:wifiSignal"}
+Number:ElectricCurrent WLED_2DTreeCurrent                       "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:A0B765257E40:estimatedCurrent"}
+Number:ElectricCurrent WLED_2DTreeMaxCurrent                    "Peak current [%.2f A]" {unit="A"}
+String        WLED_2DTreeStatus                             "2DTree" (gWLEDStatus)
+
+// ---- AudioReactive ----
+Dimmer        WLED_AudioReactiveGlobalBrightness            "Global brightness" {channel="wled:json:483FDA0CDE56:globalBrightness"}
+String        WLED_AudioReactivePlaylists                   "Playlists" {channel="wled:json:483FDA0CDE56:playlists"}
+String        WLED_AudioReactivePresets                     "Presets" {channel="wled:json:483FDA0CDE56:presets"}
+Number:Time   WLED_AudioReactiveTransformTime               "Transform time" {unit="s", channel="wled:json:483FDA0CDE56:transformTime"}
+String        WLED_AudioReactiveLiveOverride                "Live override" {channel="wled:json:483FDA0CDE56:liveOverride"}
+Switch        WLED_AudioReactiveSleep                       "Sleep timer" {channel="wled:json:483FDA0CDE56:sleep"}
+String        WLED_AudioReactiveSleepMode                   "Sleep mode" {channel="wled:json:483FDA0CDE56:sleepMode"}
+Number:Time   WLED_AudioReactiveSleepDuration               "Sleep duration" {unit="s", channel="wled:json:483FDA0CDE56:sleepDuration"}
+Dimmer        WLED_AudioReactiveSleepTargetBrightness       "Sleep target brightness" {channel="wled:json:483FDA0CDE56:sleepTargetBrightness"}
+Switch        WLED_AudioReactiveSyncSend                    "Sync send" {channel="wled:json:483FDA0CDE56:syncSend"}
+Switch        WLED_AudioReactiveSyncReceive                 "Sync receive" {channel="wled:json:483FDA0CDE56:syncReceive"}
+Color         WLED_AudioReactiveMasterControls              "Master controls" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:masterControls"}
+Dimmer        WLED_AudioReactiveSegmentBrightness           "Segment brightness" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:segmentBrightness"}
+Color         WLED_AudioReactivePrimaryColor                "Primary color" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:primaryColor"}
+Color         WLED_AudioReactiveSecondaryColor              "Secondary color" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:secondaryColor"}
+Color         WLED_AudioReactiveTertiaryColor               "Tertiary color" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:tertiaryColor"}
+String        WLED_AudioReactivePalettes                    "Palettes" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:palettes"}
+String        WLED_AudioReactiveFx                          "Effect" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:fx"}
+Dimmer        WLED_AudioReactiveSpeed                       "Fx speed" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:speed"}
+Dimmer        WLED_AudioReactiveIntensity                   "Fx intensity" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:intensity"}
+Switch        WLED_AudioReactiveMirror                      "Mirror effect" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:mirror"}
+Switch        WLED_AudioReactiveReverse                     "Reverse direction" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:reverse"}
+Number        WLED_AudioReactiveGrouping                    "Grouping" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:grouping"}
+Number        WLED_AudioReactiveSpacing                     "Spacing" {channel="wled:segment:483FDA0CDE56:483FDA0CDE56-0:spacing"}
+Number:Dimensionless WLED_AudioReactiveWifiSignal             "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:483FDA0CDE56:wifiSignal"}
+Number:ElectricCurrent WLED_AudioReactiveCurrent                "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:483FDA0CDE56:estimatedCurrent"}
+Number:ElectricCurrent WLED_AudioReactiveMaxCurrent             "Peak current [%.2f A]" {unit="A"}
+String        WLED_AudioReactiveStatus                      "AudioReactive" (gWLEDStatus)
+
+// ---- Gledopto ----
+Dimmer        WLED_GledoptoGlobalBrightness                 "Global brightness" {channel="wled:json:9451DC21EADC:globalBrightness"}
+String        WLED_GledoptoPlaylists                        "Playlists" {channel="wled:json:9451DC21EADC:playlists"}
+String        WLED_GledoptoPresets                          "Presets" {channel="wled:json:9451DC21EADC:presets"}
+Number:Time   WLED_GledoptoTransformTime                    "Transform time" {unit="s", channel="wled:json:9451DC21EADC:transformTime"}
+String        WLED_GledoptoLiveOverride                     "Live override" {channel="wled:json:9451DC21EADC:liveOverride"}
+Switch        WLED_GledoptoSleep                            "Sleep timer" {channel="wled:json:9451DC21EADC:sleep"}
+String        WLED_GledoptoSleepMode                        "Sleep mode" {channel="wled:json:9451DC21EADC:sleepMode"}
+Number:Time   WLED_GledoptoSleepDuration                    "Sleep duration" {unit="s", channel="wled:json:9451DC21EADC:sleepDuration"}
+Dimmer        WLED_GledoptoSleepTargetBrightness            "Sleep target brightness" {channel="wled:json:9451DC21EADC:sleepTargetBrightness"}
+Switch        WLED_GledoptoSyncSend                         "Sync send" {channel="wled:json:9451DC21EADC:syncSend"}
+Switch        WLED_GledoptoSyncReceive                      "Sync receive" {channel="wled:json:9451DC21EADC:syncReceive"}
+Color         WLED_GledoptoMasterControls                   "Master controls" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:masterControls"}
+Dimmer        WLED_GledoptoSegmentBrightness                "Segment brightness" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:segmentBrightness"}
+Color         WLED_GledoptoPrimaryColor                     "Primary color" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:primaryColor"}
+Color         WLED_GledoptoSecondaryColor                   "Secondary color" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:secondaryColor"}
+Color         WLED_GledoptoTertiaryColor                    "Tertiary color" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:tertiaryColor"}
+String        WLED_GledoptoPalettes                         "Palettes" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:palettes"}
+String        WLED_GledoptoFx                               "Effect" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:fx"}
+Dimmer        WLED_GledoptoSpeed                            "Fx speed" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:speed"}
+Dimmer        WLED_GledoptoIntensity                        "Fx intensity" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:intensity"}
+Switch        WLED_GledoptoMirror                           "Mirror effect" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:mirror"}
+Switch        WLED_GledoptoReverse                          "Reverse direction" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:reverse"}
+Number        WLED_GledoptoGrouping                         "Grouping" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:grouping"}
+Number        WLED_GledoptoSpacing                          "Spacing" {channel="wled:segment:9451DC21EADC:9451DC21EADC-0:spacing"}
+Number:Dimensionless WLED_GledoptoWifiSignal                  "Wi-Fi signal [%.0f %%]" {unit="%", channel="wled:json:9451DC21EADC:wifiSignal"}
+Number:ElectricCurrent WLED_GledoptoCurrent                     "Current [%.2f A]" (gWLEDCurrent) {unit="A", channel="wled:json:9451DC21EADC:estimatedCurrent"}
+Number:ElectricCurrent WLED_GledoptoMaxCurrent                  "Peak current [%.2f A]" {unit="A"}
+String        WLED_GledoptoStatus                           "Gledopto" (gWLEDStatus)

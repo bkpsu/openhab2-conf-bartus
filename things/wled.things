@@ -1,0 +1,101 @@
+// 25 WLED controllers. Replace the IP_<id> placeholders (see Get-WledAddresses.ps1).
+
+Bridge wled:json:483fda0cd348 "WLED Main" [ address="http://192.168.3.169:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 483fda0cd348-0 "WLED Main Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:345f45e75478 "WLED Test" [ address="http://192.168.228.114:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 345f45e75478-0 "WLED Test Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:209BA986EF28 "FF Dining Window" [ address="http://192.168.3.142:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 209BA986EF28-0 "FF Dining Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:A0B7652663A4 "FF Front Door" [ address="http://192.168.3.141:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment A0B7652663A4-0 "FF Front Door Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:345F45E77140 "FF Garage Door" [ address="http://192.168.3.144:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 345F45E77140-0 "FF Garage Door Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:F8B3B73A9BA8 "FF Garage Window" [ address="http://192.168.3.143:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment F8B3B73A9BA8-0 "FF Garage Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4F0698 "FF Kitchen" [ address="http://192.168.3.145:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4F0698-0 "FF Kitchen Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4E0464 "FF KitchenDoor" [ address="http://192.168.3.146:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4E0464-0 "FF KitchenDoor Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:345F45E72D08 "FF Office Window" [ address="http://192.168.3.140:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 345F45E72D08-0 "FF Office Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4EFB90 "FF Powder Window" [ address="http://192.168.3.149:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4EFB90-0 "FF Powder Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:E08CFE64FA48 "Outdoor Mailbox" [ address="http://192.168.3.167:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment E08CFE64FA48-0 "Outdoor Mailbox Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:9451DC21EA88 "Outdoor SpiralTree" [ address="http://192.168.3.166:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 9451DC21EA88-0 "Outdoor SpiralTree Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4F08A0 "SF Child Window" [ address="http://192.168.3.152:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4F08A0-0 "SF Child Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4E24C4 "SF Ensuite" [ address="http://192.168.3.153:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4E24C4-0 "SF Ensuite Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4EF858 "SF Foyer Window" [ address="http://192.168.3.151:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4EF858-0 "SF Foyer Window Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4DA45C "SF Guest S" [ address="http://192.168.3.159:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4DA45C-0 "SF Guest S Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:C8F09E9C8334 "SF Guest W" [ address="http://192.168.3.160:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment C8F09E9C8334-0 "SF Guest W Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:209BA988E3C0 "SF GuestBath" [ address="http://192.168.3.161:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 209BA988E3C0-0 "SF GuestBath Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:345F45E75824 "SF Master E" [ address="http://192.168.3.154:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 345F45E75824-0 "SF Master E Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:345F45E73228 "SF Master S1" [ address="http://192.168.3.156:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 345F45E73228-0 "SF Master S1 Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:209BA9889CE8 "SF Master S2" [ address="http://192.168.3.157:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 209BA9889CE8-0 "SF Master S2 Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:20500D4F16B4 "SF Spare" [ address="http://192.168.3.150:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 20500D4F16B4-0 "SF Spare Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:A0B765257E40 "2DTree" [ address="http://192.168.3.168:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment A0B765257E40-0 "2DTree Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:483FDA0CDE56 "AudioReactive" [ address="http://192.168.228.181:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 483FDA0CDE56-0 "AudioReactive Segment 0" [ segmentIndex=0 ]
+}
+
+Bridge wled:json:9451DC21EADC "Gledopto" [ address="http://192.168.228.139:80", pollTime=2, saturationThreshold=0 ] {
+    Thing segment 9451DC21EADC-0 "Gledopto Segment 0" [ segmentIndex=0 ]
+}
