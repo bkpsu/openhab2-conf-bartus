@@ -431,28 +431,6 @@ sitemap default label="Home"
 		Text item=Sunset_Time icon="sunset"
 		Text item=Date
 		Group item=Configuration
-		Text item=SpeedtestSummary {
-		  Frame label="Results" {
-		    Text item=SpeedtestResultDown
-		    Text item=SpeedtestResultUp
-		    Text item=SpeedtestResultPing
-		  }
-		  Frame label="Control" {
-		    Text item=SpeedtestResultDate
-		    Text item=SpeedtestRunning label="Speedtest [%s]" visibility=[SpeedtestRunning != "-"]
-		    Switch item=SpeedtestRerun mappings=[ON="Start"]
-		  }
-		  Frame label="Statistics" {
-		  //  Text label="..." icon="speedtest_analytics8"
-			Text label="Speedtest Chart" icon="line"
-				{
-					Switch item=Speedtest_Chart_Period label="Speedtest Chart Period" mappings=[0="Month",1="Week", 2="Day", 3="Off"] icon="line"
-					Chart item=Speedtest_Chart period=M refresh=6000 service="rrd4j" visibility=[Speedtest_Chart_Period==0, Speedtest_Chart_Period=="Uninitialized"]
-					Chart item=Speedtest_Chart period=W refresh=30000 service="rrd4j" visibility=[Speedtest_Chart_Period==1]
-					Chart item=Speedtest_Chart period=D refresh=30000 service="rrd4j" visibility=[Speedtest_Chart_Period==2]
-				}
-		  }
-		}
 		Text label="AVR"
 		{
 			Group item=gAVR

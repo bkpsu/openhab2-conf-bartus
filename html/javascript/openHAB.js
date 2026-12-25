@@ -80,7 +80,7 @@ function GetOpenHABItemIntValue(item) {
     return Math.round(GetOpenHabItemState(item));
 }
 
-function GetOpenHABItemHistoryJSON(item, hours, service = "rrd4j") {
+function GetOpenHABItemHistoryJSON(item, hours, service = "influxdb") {
     var jsonData = null;
     // var numberOfMilliseconds = 86400 * 1000 * days;
 
@@ -102,7 +102,7 @@ function GetOpenHABItemHistoryJSON(item, hours, service = "rrd4j") {
     return jsonData;
 }
 
-function GetOpenItemHABHistoryCSV(item, hours = 24, service = "rrd4j") {
+function GetOpenItemHABHistoryCSV(item, hours = 24, service = "influxdb") {
     var jsonData = GetOpenHABItemHistoryJSON(item, hours, service);
     return ConvertToCSV(jsonData);
 }
