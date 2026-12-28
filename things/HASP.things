@@ -57,6 +57,7 @@ Thing mqtt:topic:plate03 "HASP Plate 03" (mqtt:broker:MQTTBroker) @ "Office" {
 //        Type string : Plate_State_JSON_EventType "Plate State Json Event Type"  [stateTopic="hasp/plate03/state/json", transformationPattern="JSONPATH:$.event_type"]
         Type string : Plate_State_JSON_Event	"Plate State Json Event"	    [stateTopic="hasp/plate03/state/json", transformationPattern="JSONPATH:$.event"]
         Type string : Plate_State_JSON_Value	"Plate State Json Value"	    [stateTopic="hasp/plate03/state/json", transformationPattern="JSONPATH:$.value"]
+        Type string : HVAC_Set "HVAC command from plate" [stateTopic="openhab/plate03/hvac/set"]
     }
 	
 Thing mqtt:topic:plate04 "HASP Plate 04" (mqtt:broker:MQTTBroker) @ "Basement" {
