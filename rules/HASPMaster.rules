@@ -575,8 +575,16 @@ then
     {
        //["p[2].b[4].txt=\"O: 27.6 °F\"", "p[2].b[5].txt=\"I: 71.8 °F\"", ...]
 
-        var jsonString = '["p[2].b[4].txt=\\"' + 'O: ' + localCurrentTemperature.state.format("%.1f °F") + '\\"", ' +
-                         '"p[2].b[5].txt=\\"' + 'I: ' + Temperature_MasterBedroom.state.format("%.1f °F") + '\\"", ' +
+        var outTemp = "--"
+        if (localCurrentTemperature.state != NULL && localCurrentTemperature.state != UNDEF)
+            outTemp = localCurrentTemperature.state.format("%.1f °F")
+
+        var inTemp = "--"
+        if (Temperature_MasterBedroom.state != NULL && Temperature_MasterBedroom.state != UNDEF)
+            inTemp = Temperature_MasterBedroom.state.format("%.1f °F")
+
+        var jsonString = '["p[2].b[4].txt=\\"O: ' + outTemp + '\\"", ' +
+                         '"p[2].b[5].txt=\\"I: ' + inTemp + '\\"", ' +
                          '"p[2].b[6].txt=\\"' + (Date.state as DateTimeType).format("%1$tA") + '\\"", ' +
                          '"p[2].b[7].txt=\\"' + (Date.state as DateTimeType).format("%1$td.%1$tb.%1$tY") + '\\""]'
 
