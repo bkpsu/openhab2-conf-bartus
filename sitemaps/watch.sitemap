@@ -1,0 +1,18 @@
+sitemap watch label="Watch"
+{
+    Text item=Temperature_HVAC label="Inside [%.1f °F]" icon="iconify:mdi:home-thermometer"
+    Switch item=HVAC_Mode label="Mode" icon="iconify:mdi:thermostat" mappings=[0="Off", 1="Heat", 2="Cool", 3="Auto"]
+    Setpoint item=HVAC_HeatSetPoint label="Heat [%.0f °F]" icon="iconify:mdi:fire" minValue=45 maxValue=80 step=1
+    Setpoint item=HVAC_CoolSetPoint label="Cool [%.0f °F]" icon="iconify:mdi:snowflake" minValue=60 maxValue=90 step=1
+
+    Text label="Lights" icon="iconify:mdi:lightbulb-group" {
+        Switch item=Lights label="All" mappings=[OFF="Off", ON="On"]
+        Switch item=DownstairsLights label="Downstairs" mappings=[OFF="Off", ON="On"]
+        Switch item=OutdoorLights label="Outdoor" mappings=[OFF="Off", ON="On"]
+        Switch item=gFFFamilyLights label="Family Room" mappings=[OFF="Off", ON="On"]
+        Switch item=gFFKitchenLights label="Kitchen" mappings=[OFF="Off", ON="On"]
+        Switch item=gFFOfficeLights label="Office" mappings=[OFF="Off", ON="On"]
+        Switch item=gSFMasterLights label="Master" mappings=[OFF="Off", ON="On"]
+        Switch item=ChristmasLights label="Christmas" mappings=[OFF="Off", ON="On"] visibility=[Christmas==ON]
+    }
+}

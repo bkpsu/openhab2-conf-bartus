@@ -1,0 +1,61 @@
+sitemap car label="Car"
+{
+    // Main screen: HVAC, then lights (frames become list sections)
+    Frame label="HVAC" {
+        Text item=Temperature_HVAC label="Inside [%.1f °F]" icon="iconify:mdi:home-thermometer"
+        Switch item=HVAC_Mode label="Mode" icon="iconify:mdi:thermostat" mappings=[0="Off", 1="Heat", 2="Cool", 3="Auto"]
+        Setpoint item=HVAC_HeatSetPoint label="Heat [%.0f °F]" icon="iconify:mdi:fire" minValue=45 maxValue=80 step=1
+        Setpoint item=HVAC_CoolSetPoint label="Cool [%.0f °F]" icon="iconify:mdi:snowflake" minValue=60 maxValue=90 step=1
+    }
+    Frame label="Lights" {
+        Switch item=Light_Outdoor_FrontDoor label="Front Door" icon="iconify:mdi:coach-lamp" iconcolor=[Light_Outdoor_FrontDoor==ON="orange"]
+        Switch item=Light_Outdoor_Garage label="Garage" icon="iconify:mdi:garage" iconcolor=[Light_Outdoor_Garage==ON="orange"]
+        Switch item=Light_Outdoor_RearYard label="Rear Yard" icon="iconify:mdi:outdoor-lamp" iconcolor=[Light_Outdoor_RearYard==ON="orange"]
+        Switch item=Light_Outdoor_Deck_Lights label="Deck" icon="iconify:mdi:deck" iconcolor=[Light_Outdoor_Deck_Lights==ON="orange"]
+        Switch item=Light_FF_Foyer_Lamp label="Foyer Lamp" icon="iconify:mdi:floor-lamp" iconcolor=[Light_FF_Foyer_Lamp==ON="orange"]
+        Switch item=DownstairsLights label="Downstairs" icon="iconify:mdi:home-floor-1" iconcolor=[DownstairsLights==ON="orange"]
+        Switch item=Lights label="All Lights" icon="iconify:mdi:lightbulb-group" iconcolor=[Lights==ON="orange"]
+        Switch item=ChristmasLights label="Christmas" icon="iconify:mdi:string-lights" iconcolor=[ChristmasLights==ON="orange"] visibility=[Christmas==ON]
+    }
+
+    // Submenus
+    Text label="Temps" icon="iconify:mdi:thermometer" {
+        Text item=localCurrentTemperature label="Outside [%.1f °F]"
+        Text item=Temperature_Family label="Family [%.1f °F]"
+        Text item=Temperature_Kitchen label="Kitchen [%.1f °F]"
+        Text item=Temperature_Office label="Office [%.1f °F]"
+        Text item=Temperature_MasterBedroom label="Master [%.1f °F]"
+        Text item=Temperature_MasterBedroomHisCloset label="Closet [%.1f °F]"
+        Text item=Temperature_Ensuite label="Ensuite [%.1f °F]"
+        Text item=Temperature_Laundry label="Laundry [%.1f °F]"
+        Text item=Temperature_Basement label="Basement [%.1f °F]"
+        Text item=Temperature_Garage label="Garage [%.1f °F]"
+        Text item=Temperature_Shed label="Shed [%.1f °F]"
+    }
+    Text label="Humidity" icon="iconify:mdi:water-percent" {
+        Text item=localCurrentHumidity label="Outside [%.0f %%]"
+        Text item=Humidity_HVAC label="Thermostat [%.0f %%]"
+        Text item=Humidity_Family label="Family [%.0f %%]"
+        Text item=Humidity_Kitchen label="Kitchen [%.0f %%]"
+        Text item=Humidity_Office label="Office [%.0f %%]"
+        Text item=Humidity_MasterBedroom label="Master [%.0f %%]"
+        Text item=Humidity_MasterBedroomHisCloset label="Closet [%.0f %%]"
+        Text item=Humidity_Ensuite label="Ensuite [%.0f %%]"
+        Text item=Humidity_Laundry label="Laundry [%.0f %%]"
+        Text item=Humidity_Basement label="Basement [%.0f %%]"
+        Text item=Humidity_Garage label="Garage [%.0f %%]"
+        Text item=Humidity_Shed label="Shed [%.0f %%]"
+    }
+    Text label="Config" icon="iconify:mdi:cog" {
+        Switch item=AwayMode label="Away Mode"
+        Switch item=VacationMode label="Vacation Mode"
+        Switch item=Motion_Master_Disable label="Disable Master Motion"
+        Switch item=Light_FF_Family_Sconces_Dim label="Sconce Dimmer"
+        Switch item=Christmas label="Christmas Season"
+        Switch item=ChristmasDay label="Christmas Day"
+        Switch item=NewYearsDay label="New Year's Day"
+        Text item=HVAC_Operating_State label="HVAC State [MAP(thermostatOpState.map):%s]"
+        Text item=HVAC_Fan_State label="Fan [MAP(thermostatFanState.map):%s]"
+        Text item=HVAC_Battery label="Thermostat Battery [%.0f %%]"
+    }
+}
