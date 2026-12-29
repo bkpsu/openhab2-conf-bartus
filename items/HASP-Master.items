@@ -32,3 +32,4 @@ String HASP_Plate01_Plate_Command_JSON "HASP Plate 01 JSON Command" (HASP) {chan
 String HASP_Plate01_Plate_State_JSON "HASP Plate 01 JSON State" (HASP) {channel="mqtt:topic:plate01:Plate_State_JSON"} //{mqtt="<[broker:hasp/plate01/state/json:state:default]"}
 String HASP_Plate01_Plate_State_JSON_Event "HASP Plate 01 JSON State Event" (HASP) {channel="mqtt:topic:plate01:Plate_State_JSON_Event"} //{mqtt="<[broker:hasp/plate01/state/json:state:JSONPATH($.event)]"}
 String HASP_Plate01_Plate_State_JSON_Value "HASP Plate 01 JSON State Value" (HASP) {channel="mqtt:topic:plate01:Plate_State_JSON_Value"} //{mqtt="<[broker:hasp/plate01/state/json:state:JSONPATH($.value)]"}
+String HASP_Plate01_HVAC_Set "HASP Plate 01 HVAC command" (HASP) {channel="mqtt:topic:plate01:HVAC_Set"}

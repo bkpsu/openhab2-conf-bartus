@@ -16,6 +16,7 @@ Thing mqtt:topic:plate01 "HASP Plate 01" (mqtt:broker:MQTTBroker) @ "Master Bedr
         Type string : Plate_State_JSON	    	"Plate State Json"		        [stateTopic="hasp/plate01/state/json"]	
         Type string : Plate_State_JSON_Event	"Plate State Json Event"	    [stateTopic="hasp/plate01/state/json", transformationPattern="JSONPATH:$.event"]
         Type string : Plate_State_JSON_Value	"Plate State Json Value"	    [stateTopic="hasp/plate01/state/json", transformationPattern="JSONPATH:$.value"]
+        Type string : HVAC_Set "HVAC command from plate" [stateTopic="openhab/plate01/hvac/set"]
     }
 	
 Thing mqtt:topic:plate02 "HASP Plate 02" (mqtt:broker:MQTTBroker) @ "Foyer" {
@@ -36,6 +37,7 @@ Thing mqtt:topic:plate02 "HASP Plate 02" (mqtt:broker:MQTTBroker) @ "Foyer" {
         Type string : Plate_State_JSON	    	"Plate State Json"		        [stateTopic="hasp/plate02/state/json"]	
         Type string : Plate_State_JSON_Event	"Plate State Json Event"	    [stateTopic="hasp/plate02/state/json", transformationPattern="JSONPATH:$.event"]
         Type string : Plate_State_JSON_Value	"Plate State Json Value"	    [stateTopic="hasp/plate02/state/json", transformationPattern="JSONPATH:$.value"]
+        Type string : HVAC_Set "HVAC command from plate" [stateTopic="openhab/plate02/hvac/set"]
     }
 	
 Thing mqtt:topic:plate03 "HASP Plate 03" (mqtt:broker:MQTTBroker) @ "Office" {
@@ -78,6 +80,7 @@ Thing mqtt:topic:plate04 "HASP Plate 04" (mqtt:broker:MQTTBroker) @ "Basement" {
         Type string : Plate_State_JSON	    	"Plate State Json"		        [stateTopic="hasp/plate04/state/json"]	
         Type string : Plate_State_JSON_Event	"Plate State Json Event"	    [stateTopic="hasp/plate04/state/json", transformationPattern="JSONPATH:$.event"]
         Type string : Plate_State_JSON_Value	"Plate State Json Value"	    [stateTopic="hasp/plate04/state/json", transformationPattern="JSONPATH:$.value"]
+        Type string : HVAC_Set "HVAC command from plate" [stateTopic="openhab/plate04/hvac/set"]
     }
 	
 

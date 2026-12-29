@@ -30,15 +30,12 @@ sitemap default label="Home"
 					Text label="HASP"
 					{
 						Frame{
-							Switch item=HASP_Plate01_Page mappings=[0="0", 1="1", 2="2", 3="3", 4="4", 5="5", 6="6", 7="7", 8="8", 9="9"]
+							Switch item=HASP_Plate01_Page mappings=[1="Scenes", 2="Status", 3="HVAC"]
 						}
 						Frame{
 							Text item=HASP_Plate01_Page_Current
-							Text item=HASP_Plate01_Plate_Sensor_Status
 							Text item=HASP_Plate01_Plate_Sensor_ESPVersion
-							Text item=HASP_Plate01_Plate_Sensor_ESPUpdate
 							Text item=HASP_Plate01_Plate_Sensor_LCDVersion
-							Text item=HASP_Plate01_Plate_Sensor_LCDUpdate
 							Text item=HASP_Plate01_Plate_Sensor_ESPUptime
 							Text item=HASP_Plate01_Plate_Sensor_SignalStrength
 							Text item=HASP_Plate01_Plate_Sensor_HaspIP
@@ -153,15 +150,12 @@ sitemap default label="Home"
 					Text label="HASP"
 					{
 						Frame{
-							Switch item=HASP_Plate02_Page mappings=[0="0", 1="1", 2="2", 3="3", 4="4", 5="5", 6="6", 7="7", 8="8", 9="9"]
+							Switch item=HASP_Plate02_Page mappings=[1="Scenes", 2="Status", 3="HVAC"]
 						}
 						Frame{
 							Text item=HASP_Plate02_Page_Current
-							Text item=HASP_Plate02_Plate_Sensor_Status
 							Text item=HASP_Plate02_Plate_Sensor_ESPVersion
-							Text item=HASP_Plate02_Plate_Sensor_ESPUpdate
 							Text item=HASP_Plate02_Plate_Sensor_LCDVersion
-							Text item=HASP_Plate02_Plate_Sensor_LCDUpdate
 							Text item=HASP_Plate02_Plate_Sensor_ESPUptime
 							Text item=HASP_Plate02_Plate_Sensor_SignalStrength
 							Text item=HASP_Plate02_Plate_Sensor_HaspIP
@@ -191,6 +185,29 @@ sitemap default label="Home"
 			Text item=Temperature_Basement
 			Text item=Humidity_Basement
 			Group item=gMonoPriceStatus
+			Text label="HASP"
+			{
+				Frame{
+					Switch item=HASP_Plate04_Page mappings=[1="Scenes", 2="Status", 3="HVAC"]
+				}
+				Frame{
+					Text item=HASP_Plate04_Page_Current
+					Text item=HASP_Plate04_Plate_Sensor_ESPVersion
+					Text item=HASP_Plate04_Plate_Sensor_LCDVersion
+					Text item=HASP_Plate04_Plate_Sensor_ESPUptime
+					Text item=HASP_Plate04_Plate_Sensor_SignalStrength
+					Text item=HASP_Plate04_Plate_Sensor_HaspIP
+					Switch item=HASP_Plate04_Plate_Refresh
+				}
+				Frame{
+					Switch item=HASP_Plate04_Light_Power
+					Text item=HASP_Plate04_Light_Status
+				}
+				Frame{
+					Setpoint item=HASP_Plate04_Light_Dimmer minValue=0 maxValue=100 step=10
+					Text item=HASP_Plate04_Light_Brightness
+				}
+			}
 		}
 		Group item=gGarage
 		Group item=Outdoor
@@ -503,15 +520,12 @@ sitemap default label="Home"
 		Text label="HASP"
 		{
 			Frame{
-				Switch item=HASP_Plate03_Page mappings=[0="0", 1="1", 2="2", 3="3", 4="4", 5="5", 6="6", 7="7", 8="8", 9="9"]
+				Switch item=HASP_Plate03_Page mappings=[1="Scenes", 2="Status", 3="HVAC"]
 			}
 			Frame{
 				Text item=HASP_Plate03_Page_Current
-				Text item=HASP_Plate03_Plate_Sensor_Status
 				Text item=HASP_Plate03_Plate_Sensor_ESPVersion
-				Text item=HASP_Plate03_Plate_Sensor_ESPUpdate
 				Text item=HASP_Plate03_Plate_Sensor_LCDVersion
-				Text item=HASP_Plate03_Plate_Sensor_LCDUpdate
 				Text item=HASP_Plate03_Plate_Sensor_ESPUptime
 				Text item=HASP_Plate03_Plate_Sensor_SignalStrength
 				Text item=HASP_Plate03_Plate_Sensor_HaspIP
