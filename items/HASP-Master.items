@@ -5,7 +5,7 @@ Number HASP_Plate01_Page_Current "HASP Plate 01 Current Page [%d]" (HASP) {chann
 
 /* Plate Status Items */
 
-Switch HASP_Plate01_Light_Power "HASP Plate 01 Backlight Switch [%s]" (HASP) {channel="mqtt:topic:plate01:Plate_Backlight", expire="30s,command=OFF"} //{mqtt=">[broker:hasp/plate01/light/switch:command:*:default]",expire="30s,command=OFF"}
+Switch HASP_Plate01_Light_Power "HASP Plate 01 Backlight Switch [%s]" (HASP) {channel="mqtt:topic:plate01:Plate_Backlight"} //{mqtt=">[broker:hasp/plate01/light/switch:command:*:default]",expire="30s,command=OFF"}
 Switch HASP_Plate01_Light_Status "HASP Plate 01 Backlight Status [%s]" (HASP) {channel="mqtt:topic:plate01:Plate_Backlight"} //{mqtt="<[broker:hasp/plate01/light/state:state:default]"}
 Number:Dimensionless HASP_Plate01_Light_Brightness "HASP Plate 01 Backlight Brightness [%d]" (HASP) {unit="%", channel="mqtt:topic:plate01:Plate_Brightness"} //{mqtt="<[broker:hasp/plate01/brightness/state:state:default]"}
 Number:Dimensionless HASP_Plate01_Light_Dimmer "HASP Plate 01 Backlight Brightness Set [%d]" (HASP) {unit="%", channel="mqtt:topic:plate01:Plate_Brightness"} //{mqtt=">[broker:hasp/plate01/brightness/set:command:*:default]"}
