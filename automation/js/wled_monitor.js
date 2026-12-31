@@ -2,7 +2,9 @@
 const { rules, triggers, items, things } = require('openhab');
 
 const MAIN = 'WLED_MAIN';
-const GRACE_MS = 5000;     // mismatch must last this long to count
+// Followers poll every 15 s, so only judge sync once each has been re-read after a change
+const SETTLE_MS = 18000;   // wait after Main changes effect (more than the follower pollTime)
+const CONFIRM_MS = 4000;   // then a mismatch must last this long (more than Main's pollTime)
 const WIFI_MIN = 50;       // percent
 // Controllers to leave out of the sync check, e.g. 'WLED_2DTree', 'WLED_SF_Spare'
 const NO_SYNC = [];
@@ -36,6 +38,9 @@ const CONTROLLERS = [
 ];
 
 const mismatchSince = {};
+const outOfSync = {};      // last verdict, held until there is fresh data
+let lastMainFx = null;
+let mainChangedAt = 0;
 
 const text = (name) => {
   const s = items.getItem(name).state;
@@ -69,6 +74,11 @@ rules.JSRule({
     const now = Date.now();
     const mainOk = isOnline('wled:json:' + CONTROLLERS[0][1]);
     const mainFx = mainOk ? text(MAIN + 'Fx') : null;
+    if (mainFx !== null && mainFx !== lastMainFx) {
+      lastMainFx = mainFx;
+      mainChangedAt = now;
+    }
+    const settled = now - mainChangedAt >= SETTLE_MS;
     let online = 0, checked = 0, synced = 0, weak = 0, attention = 0, total = 0;
 
     CONTROLLERS.forEach(([p, uid]) => {
@@ -77,6 +87,7 @@ rules.JSRule({
       if (!up) {
         status = 'OFFLINE';
         delete mismatchSince[p];
+        delete outOfSync[p];
       } else {
         online++;
         total += num(p + 'Current', 'A') || 0;
@@ -89,14 +100,18 @@ rules.JSRule({
           checked++;
           if (text(p + 'Fx') === mainFx) {
             delete mismatchSince[p];
-            synced++;
-          } else {
+            delete outOfSync[p];
+          } else if (settled) {
             if (!mismatchSince[p]) mismatchSince[p] = now;
-            if (now - mismatchSince[p] >= GRACE_MS) status = 'SYNC';
-            else synced++;   // still inside the grace period
+            if (now - mismatchSince[p] >= CONFIRM_MS) outOfSync[p] = true;
+          } else {
+            delete mismatchSince[p];
           }
+          if (outOfSync[p]) status = 'SYNC';
+          else synced++;
         } else {
           delete mismatchSince[p];
+          delete outOfSync[p];
         }
       }
       if (status !== 'OK') attention++;
